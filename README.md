@@ -1,5 +1,7 @@
 # Cruxially
 
+<a href="https://cruxially.com"><img src="app/public/og/site.png" width="600" alt="The Cruxially collection: toys for people who like to know how things work. The Singing Orrery, Clock of Ages and The Long Drift, taped up like photos."></a>
+
 The source of [cruxially.com](https://cruxially.com), the home of the Cruxially collection: free
   educational web toys and puzzles for people who like to know how things work.
 

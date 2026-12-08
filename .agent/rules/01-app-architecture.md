@@ -48,7 +48,8 @@ Cruxially is the umbrella site for a collection of educational web toys and puzz
 - **Shows one picture when a link is shared** (added 2026-11-28): `public/og/site.png`, 1200 by 630,
   on every page as `og:image` with a `summary_large_image` card (`composables/usePageMeta.ts`). It's
   a card in the notebook look and the Lilac palette: the wordmark, the home page's heading, and the
-  toys as taped photos. `scripts/preview-image.html` draws it and `npm run preview-image`
+  toys as taped photos. The repo's `README.md` shows it too, so GitHub's page for the repo opens
+  with it. `scripts/preview-image.html` draws it and `npm run preview-image`
   photographs it; remake it when the heading, the palette or the toys change, and raise
   `PREVIEW_IMAGE.path`'s version (`shared/constants/site.ts`) so Bluesky and the like fetch it again.
 
