@@ -1,0 +1,331 @@
+/* Look: Almanac. A Sunday paper's front page: a centered masthead over a double rule, the headline and its deck, the
+   toys as stories in ruled columns with newsprint pictures (in color once you hover) and drop caps, the next toy as a
+   boxed notice, and the facts in an "in brief" box. */
+
+[data-layout='almanac'] {
+  --display-tracking: 0;
+  --display-weight: 700;
+  --font-display: var(--font-old-standard);
+  --font-text: var(--font-old-standard);
+}
+
+/* The masthead. */
+[data-layout='almanac'] .site-header {
+  align-items: center;
+  border-bottom: 4px double var(--ink);
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 0 14px;
+}
+
+[data-layout='almanac'] .brand {
+  font-size: 46px;
+}
+
+[data-layout='almanac'] .brand__mark {
+  height: 40px;
+  width: 40px;
+}
+
+[data-layout='almanac'] .site-nav {
+  font-size: 17px;
+  font-style: italic;
+  justify-content: center;
+}
+
+[data-layout='almanac'] .looks {
+  border-top: 0;
+}
+
+/* The headline, its deck, and a notice. */
+[data-layout='almanac'] .intro {
+  border-bottom: 1px solid var(--ink);
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 36px 0 30px;
+  text-align: center;
+}
+
+[data-layout='almanac'] .intro__title {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.02;
+}
+
+[data-layout='almanac'] .intro__title mark {
+  font-style: italic;
+  font-weight: 400;
+}
+
+[data-layout='almanac'] .intro__lead {
+  font-size: 21px;
+  font-style: italic;
+  margin: 0 auto 20px;
+  max-width: 660px;
+}
+
+[data-layout='almanac'] .tip {
+  border: 1px solid var(--ink);
+  display: inline-block;
+  font-size: 16px;
+  padding: 8px 16px;
+}
+
+[data-layout='almanac'] .tip p {
+  display: inline;
+}
+
+[data-layout='almanac'] .tip p + p::before {
+  content: ' ';
+}
+
+/* The stories, in columns with rules between them. */
+[data-layout='almanac'] .toys {
+  padding: 34px 0 0;
+}
+
+[data-layout='almanac'] .toy {
+  flex: 1 1 320px;
+  padding: 0 28px;
+}
+
+[data-layout='almanac'] .toy:first-child {
+  padding-left: 0;
+}
+
+[data-layout='almanac'] .toy + .toy:not(.toy--next) {
+  border-left: 1px solid var(--line);
+}
+
+[data-layout='almanac'] .toy__art {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 6px;
+}
+
+/* Newsprint: the pictures in gray until a story is hovered or focused. */
+[data-layout='almanac'] .toy__art img {
+  filter: grayscale(0.9) contrast(1.05);
+  transition: filter 0.3s ease;
+}
+
+[data-layout='almanac'] .toy:hover .toy__art img,
+[data-layout='almanac'] .toy:focus-within .toy__art img {
+  filter: none;
+}
+
+[data-layout='almanac'] .toy--tall .toy__art img {
+  margin: 0 auto;
+  max-height: 380px;
+  width: auto;
+}
+
+[data-layout='almanac'] .toy__caption {
+  color: var(--muted);
+  display: block;
+  font-size: 14px;
+  font-style: italic;
+  padding-top: 6px;
+}
+
+[data-layout='almanac'] .toy__tag {
+  color: var(--accent);
+  font-size: 15px;
+  font-style: italic;
+  margin: 18px 0 4px;
+}
+
+[data-layout='almanac'] .toy__no::after {
+  content: ' ·';
+}
+
+[data-layout='almanac'] .toy__title {
+  font-size: 36px;
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+
+[data-layout='almanac'] .toy__line {
+  font-size: 19px;
+  font-style: italic;
+  margin: 0 0 14px;
+}
+
+[data-layout='almanac'] .toy__what {
+  font-size: 17px;
+  hyphens: auto;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+[data-layout='almanac'] .toy__what::first-letter {
+  color: var(--accent);
+  float: left;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 0.85;
+  margin: 6px 8px 0 0;
+}
+
+/* A pull quote. */
+[data-layout='almanac'] .toy__detail {
+  border-left: 3px solid var(--accent);
+  font-size: 17px;
+  font-style: italic;
+  margin: 0 0 12px;
+  padding-left: 12px;
+}
+
+[data-layout='almanac'] .toy__category {
+  font-size: 15px;
+  font-variant: small-caps;
+  margin: 0 0 16px;
+}
+
+[data-layout='almanac'] .toy__play {
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+[data-layout='almanac'] .toy__play:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-fill);
+}
+
+[data-layout='almanac'] .toy__print summary,
+[data-layout='almanac'] .toy__print p {
+  color: var(--muted);
+}
+
+/* The next toy: a boxed notice across the page. */
+[data-layout='almanac'] .toy--next {
+  align-items: center;
+  border: 4px double var(--ink);
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  margin-top: 44px;
+  padding: 24px 28px;
+}
+
+[data-layout='almanac'] .toy--next .toy__art {
+  align-items: center;
+  background: none;
+  border: 1px solid var(--ink);
+  display: flex;
+  flex: 0 0 110px;
+  font-size: 64px;
+  font-weight: 700;
+  height: 110px;
+  justify-content: center;
+  padding: 0;
+}
+
+[data-layout='almanac'] .toy--next .toy__words {
+  flex: 1 1 360px;
+}
+
+[data-layout='almanac'] .toy--next .toy__tag {
+  margin-top: 0;
+}
+
+[data-layout='almanac'] .toy--next .toy__title {
+  font-size: 30px;
+}
+
+[data-layout='almanac'] .toy--next .toy__what {
+  text-align: left;
+}
+
+[data-layout='almanac'] .toy--next .toy__what::first-letter {
+  color: inherit;
+  float: none;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+/* Why: an editorial, with the facts in a box beside it. */
+[data-layout='almanac'] .why {
+  border-top: 4px double var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 50px;
+  margin-top: 70px;
+  padding: 34px 0 80px;
+}
+
+[data-layout='almanac'] .why__head {
+  flex: 2 1 440px;
+}
+
+[data-layout='almanac'] .why__title {
+  font-size: 42px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+[data-layout='almanac'] .why__body {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+[data-layout='almanac'] .why__facts {
+  border: 1px solid var(--ink);
+  flex: 1 1 280px;
+  padding: 10px 20px;
+}
+
+[data-layout='almanac'] .why__fact {
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 10px 0;
+}
+
+[data-layout='almanac'] .why__fact + .why__fact {
+  border-top: 1px solid var(--line);
+}
+
+[data-layout='almanac'] .why__fact-label {
+  font-size: 19px;
+  font-variant: small-caps;
+  margin-right: 4px;
+}
+
+[data-layout='almanac'] .site-footer {
+  border-top: 4px double var(--ink);
+}
+
+@media (max-width: 760px) {
+  [data-layout='almanac'] .toy {
+    flex-basis: 100%;
+    padding: 0;
+  }
+
+  [data-layout='almanac'] .toy + .toy:not(.toy--next) {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 30px;
+    padding-top: 26px;
+  }
+
+  [data-layout='almanac'] .toy--next {
+    padding: 20px 18px;
+  }
+
+  [data-layout='almanac'] .brand {
+    font-size: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layout='almanac'] .toy__art img {
+    transition: none;
+  }
+}

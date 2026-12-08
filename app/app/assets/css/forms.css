@@ -1,0 +1,44 @@
+/* Form fields: a label, a text field, and the error tied to it (the email sign-up form on /updates). Buttons are in
+   buttons.css; a form lays out its own row. */
+
+.field__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.field__input {
+  background: #fff;
+  /* The muted violet-gray, not the hairline: a text field is known by its edge, which needs 3:1 (WCAG 1.4.11). */
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  /* 16px or more, or iOS Safari zooms the page in when the field takes focus. */
+  font-size: 16px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 12px;
+}
+
+.field__input:hover {
+  border-color: var(--ink);
+}
+
+.field__input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A field with a problem: its border, and the message under it (aria-describedby ties them). */
+.field__input--invalid,
+.field__input--invalid:hover {
+  border-color: var(--error);
+}
+
+.field__error {
+  color: var(--error);
+  font-size: 14px;
+  margin: 6px 0 0;
+}

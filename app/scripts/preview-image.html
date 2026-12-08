@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- The picture a shared link shows (public/og/site.png), drawn at 1200 by 630. Not a page of the site:
+     scripts/make-preview-image.ts opens it in a browser and photographs it. It wears the notebook look (the one a page
+     wears without script) in the Lilac palette, with the home page's heading and both toys as taped photos. Its
+     words repeat the home page's (COPY.home in app/constants/copy.ts), so revisit it when they change or a toy joins. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/app/assets/css/tokens.css">
+    <style>
+      @font-face {
+        font-family: 'Charis SIL';
+        font-weight: 400;
+        src: url('/node_modules/@fontsource/charis-sil/files/charis-sil-latin-400-normal.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Charis SIL';
+        font-weight: 700;
+        src: url('/node_modules/@fontsource/charis-sil/files/charis-sil-latin-700-normal.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Charis SIL';
+        font-style: italic;
+        font-weight: 700;
+        src: url('/node_modules/@fontsource/charis-sil/files/charis-sil-latin-700-italic.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Patrick Hand';
+        font-weight: 400;
+        src: url('/node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2');
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        background-color: var(--page);
+        background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+        background-size: 24px 24px;
+        color: var(--ink);
+        font-family: var(--font-charis);
+        height: 630px;
+        overflow: hidden;
+        position: relative;
+        width: 1200px;
+      }
+
+      .words {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+        left: 72px;
+        padding: 64px 0 60px;
+        position: absolute;
+        top: 0;
+        width: 590px;
+      }
+
+      .brand {
+        align-items: center;
+        display: flex;
+        font-size: 44px;
+        font-weight: 700;
+        gap: 12px;
+      }
+
+      .brand svg {
+        height: 48px;
+        width: 48px;
+      }
+
+      .brand i,
+      .title em {
+        color: var(--accent);
+      }
+
+      .title {
+        font-size: 62px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        line-height: 1.08;
+      }
+
+      .title em {
+        font-style: normal;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1.35;
+      }
+
+      .lead b {
+        color: var(--fill);
+      }
+
+      /* The toys: taped photos, tilted a little each way, as the notebook look has them. */
+      .photo {
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 18px 30px -16px rgba(0, 0, 0, 0.55);
+        padding: 14px 14px 10px;
+        position: absolute;
+      }
+
+      .photo img {
+        display: block;
+      }
+
+      .photo::before {
+        background: color-mix(in srgb, var(--mark) 60%, transparent);
+        content: '';
+        height: 30px;
+        left: 50%;
+        position: absolute;
+        top: -15px;
+        transform: translateX(-50%) rotate(-3deg);
+        width: 120px;
+      }
+
+      .photo figcaption {
+        color: #2a2a2a;
+        font-family: var(--font-hand);
+        font-size: 24px;
+        padding-top: 6px;
+        text-align: center;
+      }
+
+      .photo--orrery {
+        left: 690px;
+        top: 70px;
+        transform: rotate(2deg);
+      }
+
+      /* Written to the right, clear of the clock's photo. */
+      .photo--orrery figcaption {
+        padding-right: 16px;
+        text-align: right;
+      }
+
+      .photo--orrery img {
+        height: 231px;
+        width: 440px;
+      }
+
+      .photo--clock {
+        left: 712px;
+        top: 290px;
+        transform: rotate(-3deg);
+      }
+
+      .photo--clock img {
+        height: 230px;
+        width: 208px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="words">
+      <!-- The mark and the wordmark, as SiteHeader.vue draws them. -->
+      <p class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="var(--ink)" stroke-width="2" />
+          <path d="M28.5 12.5A11 11 0 1 0 28.5 27.5" fill="none" stroke="var(--accent)" stroke-width="5" />
+          <path d="M17 17h3l5-4v14l-5-4h-3z" fill="var(--ink)" />
+        </svg>
+        <span>crux<i>ially</i>.</span>
+      </p>
+      <h1 class="title">Toys for people who <em>like to know how things work.</em></h1>
+      <p class="lead">Free educational web toys and puzzles<br><b>cruxially.com</b></p>
+    </div>
+    <figure class="photo photo--orrery">
+      <img src="/public/images/toys/singing-orrery.jpg" alt="">
+      <figcaption>The Singing Orrery</figcaption>
+    </figure>
+    <figure class="photo photo--clock">
+      <img src="/public/images/toys/clock-of-ages.jpg" alt="">
+      <figcaption>Clock of Ages</figcaption>
+    </figure>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+/* The home page's parts (pages/index.vue, components/ToyItem.vue), as every look starts them: the opening, the
+   collection's cards, the next toy, and why. The looks (assets/css/looks/) give them their layout and character; this
+   file only holds what they share, and what keeps the page readable with no look at all. */
+
+.intro__title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.08;
+  margin: 0 0 22px;
+}
+
+.intro__lead {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.tip p {
+  margin: 0;
+}
+
+.collection {
+  scroll-margin-top: 16px;
+}
+
+.toys {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.toy {
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+
+/* Decorations only some looks show. */
+.toy__scribble,
+.toy__caption {
+  display: none;
+}
+
+.toy__title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+
+.toy__tag,
+.toy__line,
+.toy__what,
+.toy__detail,
+.toy__category {
+  margin: 0;
+}
+
+.toy__what {
+  line-height: 1.6;
+}
+
+.toy__category {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.toy__foot {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.toy__pending {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.toy__print summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.toy__print p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+  max-width: 460px;
+}
+
+.why {
+  scroll-margin-top: 16px;
+}
+
+.why__title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  margin: 0 0 16px;
+}
+
+.why__body {
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* The developer's note under the Why: quieter than the body, the same in every look (no look restyles it). */
+.why__maker {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+}
+
+.why__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

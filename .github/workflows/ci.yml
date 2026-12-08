@@ -1,0 +1,117 @@
+# CI for the Nuxt app (app/). Three jobs run side by side, so a run takes about as long as the
+#   slowest (shaped after Clock of Ages'):
+#
+# - checks: lint, typecheck, unit tests (Vitest) and the production build, on every push.
+# - e2e: the Playwright smoke flows against the dev server (tests/e2e/), on every push.
+# - e2e-workers: Playwright against a fresh production build in the local Workers runtime
+#   (tests/e2e-workers/: the security headers, the CSP on every page, robots.txt and the sitemap,
+#   the email updates' API). It makes its own build, so it runs on pushes to main, staging and
+#   production and on pull requests, not on every other branch push.
+#
+# None of it needs a secret: without the email updates' settings their routes answer 503, which is
+#   what the tests expect.
+#
+# The Playwright jobs run in Playwright's own image, which has its Chromium and system libraries
+#   built in: no download, no apt-get (Playwright's CI guidance). Its tag must match the
+#   @playwright/test version in app/package.json; tests/unit/ci-workflow.test.ts fails until it
+#   does. (Locally the tests use the installed Google Chrome instead; see playwright.config.ts.)
+name: CI
+
+on:
+  push:
+    branches:
+      - staging
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # No framework or Wrangler telemetry from CI.
+  NUXT_TELEMETRY_DISABLED: 1
+  WRANGLER_SEND_METRICS: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: app/.nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      # Also runs `nuxt prepare` (postinstall), which ESLint and the typecheck need.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    name: e2e (dev server)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      # The runner's user, so the checkout and caches stay writable; host IPC so Chromium has room in shared memory.
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: app/.nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      # Starts `npm run dev` itself (playwright.config.ts).
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-dev-results
+          path: app/test-results/
+          retention-days: 7
+
+  e2e-workers:
+    name: e2e (Workers runtime)
+    if: >-
+      github.event_name == 'pull_request'
+      || github.ref == 'refs/heads/main'
+      || github.ref == 'refs/heads/staging'
+      || github.ref == 'refs/heads/production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: app/.nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      # Builds with the test settings, then serves the build with wrangler dev (playwright.workers.config.ts).
+      - run: npm run test:e2e:workers
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-workers-results
+          path: app/test-results/
+          retention-days: 7

@@ -1,0 +1,44 @@
+// Cloudflare Workers config for the production Worker, cruxapps (cruxially.com). Minimal on purpose: no account IDs,
+// secrets or routes. Custom domains are set on the Worker in the dashboard, and Workers Builds deploys it from the
+// `production` branch.
+//
+// wrangler-staging.jsonc and wrangler-prod.jsonc are the two environments' configs: keep them identical except for
+// `name`, the rate-limit `namespace_id`s and the per-environment values in `vars` (a unit test checks).
+// `npm run build:prod` copies this file to wrangler.jsonc (gitignored) and builds; `nuxt build` merges that into
+// .output/server/wrangler.json, adding the Worker entry and the static assets. So don't set `main` or `assets` here,
+// and keep it flat: a redirected config can't have `env.*`. (The same arrangement as the toys'.)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cruxapps",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  // Only the custom domains serve the site: no *.workers.dev copy and no preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Workers Rate Limiting. The limits mirror shared/constants/rate-limits.ts (a unit test checks they match; change
+  // both together). A namespace_id is unique across the whole Cloudflare account, and bindings that share one share
+  // their counters, even across Workers: so production uses 50xx, staging 51xx, clear of every other project's
+  // (tests/unit/rate-limit.test.ts lists the taken ones). Each deploy creates them; nothing to set in the dashboard.
+  //   RL_MUTATION_IP: the safety net on every mutating request, by client IP (server/middleware/rate-limit.ts).
+  //   RL_UPDATES_IP: the email updates' routes (/api/updates/…), by client IP, on top of the safety net.
+  "ratelimits": [
+    { "name": "RL_MUTATION_IP", "namespace_id": "5001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_UPDATES_IP", "namespace_id": "5002", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // No usage metrics from the Wrangler CLI.
+  "send_metrics": false,
+  // Plain-text runtime variables, in the config rather than the dashboard: `wrangler deploy` removes dashboard text
+  // variables it doesn't find here (secrets it keeps). None is a secret:
+  //   NUXT_RESEND_SEGMENT_ID: this environment's email updates list in Resend (app/DEPLOY.md, 6.1 and 6.4): the
+  //   `Updates` segment, which every site in the collection shares.
+  //   NUXT_RESEND_TOPIC_ID: this site's topic, `Cruxially`, which keeps its list apart from the toys'; the same in both
+  //   wrangler files (a topic belongs to the account, not to an environment).
+  //   Either one empty turns sign-ups off (503) here.
+  "vars": {
+    "NUXT_RESEND_SEGMENT_ID": "ce1bc7fb-b44c-4322-b593-df052cb55113",
+    "NUXT_RESEND_TOPIC_ID": "3cf70177-97bf-4a4f-a47e-4b24f817b4d8"
+  }
+}

@@ -1,0 +1,291 @@
+/* Look: Trading cards. The collection as a hand of collectible cards: each toy framed in its own color, name on top,
+   picture in a window, its line, words and flavor text below. The next toy is a card still face down. The card's
+   parts are reordered visually (the name above the picture); the reading order is unchanged and the only controls are
+   at the bottom, so focus order still follows the page. */
+
+[data-layout='cards'] {
+  --display-tracking: 0;
+  --display-weight: 700;
+  --font-display: var(--font-barlow-condensed);
+  --font-text: var(--font-barlow);
+}
+
+[data-layout='cards'] .brand {
+  font-size: 32px;
+}
+
+[data-layout='cards'] .site-nav {
+  font-weight: 600;
+}
+
+[data-layout='cards'] .intro {
+  padding: 40px 0 30px;
+}
+
+[data-layout='cards'] .intro__title {
+  font-size: clamp(48px, 7vw, 90px);
+  line-height: 0.95;
+  max-width: 900px;
+}
+
+[data-layout='cards'] .intro__lead {
+  font-size: 19px;
+  max-width: 620px;
+}
+
+[data-layout='cards'] .tip {
+  background: var(--surface);
+  border: 2px solid var(--fill);
+  border-radius: 12px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-weight: 600;
+  gap: 0 6px;
+  margin-top: 20px;
+  padding: 10px 16px;
+}
+
+/* The hand of cards. */
+[data-layout='cards'] .toys {
+  gap: 34px;
+  justify-content: center;
+  padding: 44px 0 0;
+}
+
+[data-layout='cards'] .toy {
+  background: var(--fill);
+  border-radius: 18px;
+  box-shadow: 0 14px 28px -14px rgba(37, 31, 63, 0.6);
+  display: flex;
+  /* Three to a row on a wide screen. */
+  flex: 0 1 330px;
+  flex-direction: column;
+  padding: 12px;
+  transition: transform 0.2s ease;
+}
+
+[data-layout='cards'] .toy:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+[data-layout='cards'] .toy:nth-child(even):hover {
+  transform: translateY(-6px) rotate(1deg);
+}
+
+/* Each toy's own frame. */
+[data-layout='cards'] .toy--singing-orrery {
+  background: var(--orrery-bg);
+}
+
+[data-layout='cards'] .toy--clock-of-ages {
+  background: var(--clock-tag);
+}
+
+/* The words' box steps aside so its parts can sit around the picture, in card order. */
+[data-layout='cards'] .toy__words {
+  display: contents;
+}
+
+[data-layout='cards'] .toy__title,
+[data-layout='cards'] .toy__tag,
+[data-layout='cards'] .toy__line,
+[data-layout='cards'] .toy__what,
+[data-layout='cards'] .toy__detail,
+[data-layout='cards'] .toy__category,
+[data-layout='cards'] .toy__foot {
+  background: var(--surface);
+  margin: 0;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+[data-layout='cards'] .toy__title {
+  border-radius: 10px 10px 0 0;
+  font-size: 32px;
+  line-height: 1;
+  order: 1;
+  padding-top: 12px;
+}
+
+[data-layout='cards'] .toy__tag {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  order: 2;
+  padding-bottom: 10px;
+  padding-top: 4px;
+}
+
+[data-layout='cards'] .toy__no {
+  font-family: var(--font-barlow-condensed);
+}
+
+[data-layout='cards'] .toy__no::after {
+  content: ' ·';
+}
+
+/* The picture's window, edged in the card's own surface. */
+[data-layout='cards'] .toy__art {
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--orrery-bg);
+  border-left: 6px solid var(--surface);
+  border-right: 6px solid var(--surface);
+  display: flex;
+  justify-content: center;
+  order: 3;
+  overflow: hidden;
+}
+
+[data-layout='cards'] .toy--clock-of-ages .toy__art {
+  background: var(--clock-bg);
+}
+
+[data-layout='cards'] .toy__art img {
+  max-height: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+[data-layout='cards'] .toy__line {
+  font-weight: 600;
+  order: 4;
+  padding-top: 12px;
+}
+
+[data-layout='cards'] .toy__what {
+  font-size: 15px;
+  line-height: 1.5;
+  order: 5;
+  padding-bottom: 8px;
+  padding-top: 6px;
+}
+
+/* Flavor text, as on the cards. */
+[data-layout='cards'] .toy__detail {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  order: 6;
+  padding-bottom: 10px;
+}
+
+[data-layout='cards'] .toy__category {
+  border-top: 1px solid var(--line);
+  font-family: var(--font-barlow-condensed);
+  font-size: 15px;
+  font-weight: 600;
+  order: 7;
+  padding-bottom: 8px;
+  padding-top: 8px;
+}
+
+/* Runs to the card's foot, so cards of different lengths still end together. */
+[data-layout='cards'] .toy__foot {
+  align-content: flex-end;
+  border-radius: 0 0 10px 10px;
+  flex: 1 1 auto;
+  order: 8;
+  padding-bottom: 14px;
+  padding-top: 4px;
+}
+
+[data-layout='cards'] .toy__play {
+  border-radius: 8px;
+  font-family: var(--font-barlow-condensed);
+  font-size: 19px;
+  font-weight: 700;
+  width: 100%;
+}
+
+[data-layout='cards'] .toy__print summary,
+[data-layout='cards'] .toy__print p {
+  color: var(--muted);
+}
+
+/* The next toy: a card still face down, its back patterned in the palette's fill. */
+[data-layout='cards'] .toy--next {
+  background: repeating-linear-gradient(45deg, var(--fill) 0 12px, var(--fill-hover) 12px 24px);
+}
+
+[data-layout='cards'] .toy--next .toy__art {
+  background: transparent;
+  border: 3px solid var(--on-fill);
+  border-radius: 10px;
+  color: var(--on-fill);
+  font-family: var(--font-barlow-condensed);
+  font-size: 110px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+[data-layout='cards'] .toy--next .toy__title {
+  font-size: 26px;
+  padding-bottom: 4px;
+}
+
+/* Why: the facts as stat boxes. */
+[data-layout='cards'] .why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 50px;
+  padding: 100px 0 80px;
+}
+
+[data-layout='cards'] .why__head {
+  flex: 1 1 340px;
+}
+
+[data-layout='cards'] .why__title {
+  font-size: 56px;
+  line-height: 1;
+}
+
+[data-layout='cards'] .why__body {
+  font-size: 18px;
+}
+
+[data-layout='cards'] .why__facts {
+  display: flex;
+  flex: 1.4 1 480px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+[data-layout='cards'] .why__fact {
+  background: var(--surface);
+  border: 2px solid var(--fill);
+  border-radius: 12px;
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  font-size: 15px;
+  gap: 6px;
+  line-height: 1.45;
+  padding: 16px;
+}
+
+[data-layout='cards'] .why__fact-label {
+  color: var(--fill);
+  font-family: var(--font-barlow-condensed);
+  font-size: 34px;
+  line-height: 1;
+}
+
+@media (max-width: 650px) {
+  [data-layout='cards'] .toy {
+    flex-basis: 100%;
+    max-width: 400px;
+  }
+
+  [data-layout='cards'] .why__title {
+    font-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layout='cards'] .toy:hover,
+  [data-layout='cards'] .toy:nth-child(even):hover {
+    transform: none;
+  }
+}

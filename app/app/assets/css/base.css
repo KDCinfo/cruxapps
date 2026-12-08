@@ -1,0 +1,111 @@
+/* Base elements and utilities: loaded after the tokens and fonts, before everything else. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-text);
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0;
+}
+
+/* Emphasis in a headline: a contrasting color, never a highlighter. */
+mark {
+  background: none;
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--line);
+}
+
+/* The page's width, centered, with room at the sides. */
+.wrap {
+  margin: 0 auto;
+  max-width: var(--wrap-max);
+  padding: 0 36px;
+  width: 100%;
+}
+
+/* Keeps a short phrase on one line. */
+.no-wrap {
+  white-space: nowrap;
+}
+
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* The first thing a keyboard reaches: a way past the header. */
+.skip-link {
+  background: var(--ink);
+  color: var(--on-fill);
+  left: 20px;
+  padding: 12px;
+  position: absolute;
+  top: -100px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (max-width: 650px) {
+  .wrap {
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

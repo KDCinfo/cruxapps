@@ -1,0 +1,58 @@
+{
+  "name": "cruxially",
+  "version": "1.0.0",
+  "description": "Cruxially: the home of a collection of educational web toys and puzzles.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:staging",
+    "build:prod": "cp wrangler-prod.jsonc wrangler.jsonc && nuxt build",
+    "build:staging": "cp wrangler-staging.jsonc wrangler.jsonc && nuxt build",
+    "dev": "nuxt dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "postinstall": "nuxt prepare",
+    "preview": "wrangler dev",
+    "preview-image": "node scripts/make-preview-image.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:workers": "playwright test --config playwright.workers.config.ts",
+    "test:watch": "vitest",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "5.3.0",
+    "@fontsource-variable/crimson-pro": "5.3.0",
+    "@fontsource-variable/nunito-sans": "5.3.0",
+    "@fontsource/arvo": "5.3.0",
+    "@fontsource/barlow": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/charis-sil": "5.3.0",
+    "@fontsource/courier-prime": "5.3.0",
+    "@fontsource/im-fell-english": "5.3.0",
+    "@fontsource/libre-caslon-display": "5.3.0",
+    "@fontsource/libre-caslon-text": "5.3.0",
+    "@fontsource/old-standard-tt": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "nuxt": "4.5.2",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "1.17.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.4",
+    "eslint": "10.12.0",
+    "h3": "1.15.11",
+    "typescript": "6.0.3",
+    "vitest": "5.0.3",
+    "vue-tsc": "3.3.12",
+    "wrangler": "4.147.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.28.1": true,
+    "unrs-resolver@1.12.2": true,
+    "workerd@1.20261001.1": true,
+    "fsevents@2.3.3": true
+  }
+}

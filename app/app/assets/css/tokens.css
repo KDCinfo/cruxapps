@@ -1,0 +1,62 @@
+/* Design tokens: the Lilac palette (chosen 2026-11-28), shared by every look, and the fonts each look uses. Colors
+   are six-digit hex, which tests/unit/contrast.test.ts reads and checks for WCAG AA; a new text color or surface joins
+   that test. Only the layout rotates (the looks, in assets/css/looks/); the palette is the same every day. */
+:root {
+  /* Links, emphasis, the scribbles and the focus ring: a deep teal. */
+  --accent: #1f6f62;
+  /* The notebook's dot grid. */
+  --dot: #d6d0ea;
+  /* A form field's problem, in a dark brick red. */
+  --error: #8e2a1c;
+  /* Buttons and the chosen look: deep violet, with white words. */
+  --fill: #3b2f73;
+  --fill-hover: #2b2257;
+  --ink: #251f3f;
+  --line: #d3cde6;
+  /* Tape on the notebook's photos (never behind words). */
+  --mark: #ffd86b;
+  /* Small print and secondary words. */
+  --muted: #514a6b;
+  --on-fill: #ffffff;
+  --page: #eeebf7;
+  /* The cabinet's shelf. */
+  --shelf: #5b4a3a;
+  /* Cards and anything set on the page. */
+  --surface: #fbfaff;
+  /* The notebook's sticky note. */
+  --tip: #fff1c4;
+
+  /* Each toy's own colors, for the toy box's tiles (assets/css/looks/toybox.css). A new toy can add its own set. */
+  --clock-bg: #efe4cc;
+  --clock-ink: #3d2812;
+  --clock-tag: #8a5a24;
+  --orrery-bg: #0b0f18;
+  --orrery-ink: #f3e3c3;
+  --orrery-muted: #a9b0c0;
+  --orrery-tag: #e7a95a;
+
+  /* The fonts (assets/css/fonts.css), each with fallbacks close to it. */
+  --font-barlow: 'Barlow', 'Avenir Next', system-ui, sans-serif;
+  --font-barlow-condensed: 'Barlow Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
+  --font-caslon: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
+  --font-caslon-display: 'Libre Caslon Display', 'Big Caslon', Georgia, serif;
+  --font-caveat: 'Caveat Variable', 'Bradley Hand', cursive;
+  --font-charis: 'Charis SIL', Charter, Georgia, serif;
+  --font-crimson: 'Crimson Pro Variable', 'Iowan Old Style', Georgia, serif;
+  --font-fell: 'IM Fell English', 'Hoefler Text', Georgia, serif;
+  --font-hand: 'Patrick Hand', 'Noteworthy', 'Bradley Hand', cursive;
+  --font-nunito: 'Nunito Sans Variable', 'Avenir Next', system-ui, sans-serif;
+  --font-old-standard: 'Old Standard TT', 'Baskerville', Georgia, serif;
+  --font-slab: 'Arvo', Rockwell, Georgia, serif;
+  --font-typed: 'Courier Prime', 'American Typewriter', 'Courier New', monospace;
+
+  /* What the current look uses, for the parts every look shares (the word pages, the header, the forms). The no-script
+     default is the notebook's; each look sets its own in its stylesheet. */
+  --display-tracking: -0.5px;
+  --display-weight: 700;
+  --font-display: var(--font-charis);
+  --font-text: var(--font-charis);
+
+  --radius: 3px;
+  --wrap-max: 1180px;
+}

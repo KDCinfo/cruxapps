@@ -1,0 +1,231 @@
+/* The frame every page shares: the header (components/SiteHeader.vue), the footer (SiteFooter.vue) and the look
+   chooser (LookChooser.vue). Global, because each look restyles them from its own stylesheet (assets/css/looks/). */
+
+.site-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  justify-content: space-between;
+  padding: 26px 0 18px;
+}
+
+.brand {
+  align-items: center;
+  color: var(--ink);
+  display: flex;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--display-weight);
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand__mark {
+  flex: none;
+  height: 30px;
+  width: 30px;
+}
+
+/* The mark's colors follow the word's: "crux" and its period in ink, "ially" in the accent. So the ring and the speaker
+   are ink and the C is the accent (chosen 2026-11-28). */
+.brand__ring {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.brand__c {
+  fill: none;
+  stroke: var(--accent);
+}
+
+.brand__speaker {
+  fill: var(--ink);
+}
+
+.brand__word i {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 16px;
+  gap: 6px 22px;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  text-decoration: underline;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 10px 20px;
+  justify-content: space-between;
+  line-height: 1.7;
+  padding: 26px 0 40px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a[aria-current='page'] {
+  text-decoration: underline;
+}
+
+/* The look chooser: a quiet line under the header. Hidden until the app has mounted, since it only works then. */
+.looks {
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-nunito);
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+  /* Room above the buttons for the push-pin. */
+  padding: 18px 0 10px;
+}
+
+.looks[hidden] {
+  display: none;
+}
+
+.looks__set {
+  align-items: center;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 16px;
+  margin: 0;
+  padding: 0;
+}
+
+/* A legend sits on the fieldset's border unless it floats; floated, it joins the row like any other item. */
+.looks__legend {
+  color: var(--muted);
+  float: left;
+  padding: 0;
+}
+
+/* The row gap leaves room for a pin on a wrapped row. */
+.looks__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 6px;
+}
+
+.looks__option {
+  cursor: pointer;
+  position: relative;
+}
+
+/* The radio itself is hidden; its pill (the span after it) shows its state and its focus. */
+.looks__input {
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.looks__pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-block;
+  padding: 4px 12px;
+}
+
+.looks__option:hover .looks__pill {
+  border-color: var(--muted);
+}
+
+.looks__input:checked + .looks__pill {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
+}
+
+.looks__input:focus-visible + .looks__pill {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Beside today's look while the page changes daily. */
+.looks__today {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* The push-pin, on the chosen button (Change daily included): as if pinned to a board. */
+.looks__pin {
+  height: 32px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  right: -11px;
+  top: -20px;
+  transform: rotate(28deg) translateY(-4px);
+  transition: opacity 0.15s, transform 0.2s;
+  width: 26px;
+}
+
+.looks__input:checked ~ .looks__pin {
+  opacity: 1;
+  transform: rotate(28deg);
+}
+
+.looks__pin-head {
+  fill: var(--accent);
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 1;
+}
+
+.looks__pin-needle {
+  stroke: var(--muted);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.looks__pin-shine {
+  fill: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    flex-direction: column;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .looks__set {
+    gap: 20px 8px;
+  }
+
+  /* Eight buttons: a little smaller, so they take two or three rows rather than four. */
+  .looks__options {
+    gap: 18px 5px;
+  }
+
+  .looks__pill {
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+}

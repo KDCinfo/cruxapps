@@ -1,0 +1,336 @@
+/* Look: Notebook. Dot-grid paper, the toys as taped photos with pencilled notes, a sticky note for newcomers. It's also
+   the look a page wears without script (no data-layout on <html>), hence the :is() on every rule. */
+
+:is([data-layout='notebook'], :root:not([data-layout])) {
+  --display-tracking: -0.5px;
+  --display-weight: 700;
+  --font-display: var(--font-charis);
+  --font-text: var(--font-charis);
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) body {
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .site-nav {
+  font-family: var(--font-hand);
+  font-size: 19px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .looks {
+  border-bottom-style: dashed;
+  border-top-style: dashed;
+}
+
+/* The opening, with the sticky note beside it. */
+:is([data-layout='notebook'], :root:not([data-layout])) .intro {
+  align-items: flex-start;
+  display: flex;
+  gap: 40px;
+  padding: 44px 0 30px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .intro__words {
+  flex: 1 1 auto;
+  max-width: 720px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .intro__title {
+  font-size: clamp(38px, 5vw, 60px);
+  letter-spacing: -1px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .intro__lead {
+  font-size: 19px;
+  max-width: 580px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .tip {
+  background: var(--tip);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.45);
+  flex: 0 0 230px;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  line-height: 1.45;
+  margin-top: 16px;
+  padding: 20px 22px;
+  transform: rotate(2.5deg);
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .tip p + p {
+  margin-top: 10px;
+}
+
+/* The toys: taped photos, tilted a little each way. */
+:is([data-layout='notebook'], :root:not([data-layout])) .toys {
+  gap: 70px 60px;
+  padding: 50px 0 0;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy {
+  flex: 1 1 420px;
+  position: relative;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__art {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 14px 24px -14px rgba(0, 0, 0, 0.5);
+  padding: 12px 12px 14px;
+  position: relative;
+  transform: rotate(-1.6deg);
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy:nth-child(even) .toy__art {
+  transform: rotate(1.3deg);
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--tall .toy__art img {
+  margin: 0 auto;
+  max-height: 360px;
+  width: auto;
+}
+
+/* A strip of tape across the top of each photo. */
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__art::before {
+  background: color-mix(in srgb, var(--mark) 60%, transparent);
+  content: '';
+  height: 26px;
+  left: 50%;
+  position: absolute;
+  top: -13px;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 110px;
+}
+
+/* Written on the photo's white border, so it's always dark ink on white. */
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__caption {
+  color: #2a2a2a;
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  padding-top: 10px;
+  text-align: center;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__scribble {
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-size: 18px;
+  margin: 0;
+  position: absolute;
+  right: 0;
+  top: -44px;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__scribble::after {
+  content: ' ↙';
+  font-family: var(--font-charis);
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy:nth-child(even) .toy__scribble {
+  right: -40px;
+  transform: rotate(4deg);
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__tag {
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-size: 18px;
+  margin: 28px 0 0;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__no::after {
+  content: ' ·';
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__title {
+  font-size: 30px;
+  margin: 2px 0 6px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__line {
+  font-style: italic;
+  margin: 0 0 12px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__what {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__detail {
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__category {
+  margin: 0 0 18px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__print summary {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy__print p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* The next toy: a pencil sketch on the bench. */
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next {
+  align-items: center;
+  border: 2px dashed var(--line);
+  border-radius: 6px;
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 16px 34px;
+  padding: 26px 32px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__art {
+  align-items: center;
+  background: none;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: none;
+  color: var(--accent);
+  display: flex;
+  flex: 0 0 84px;
+  font-family: var(--font-hand);
+  font-size: 40px;
+  height: 84px;
+  justify-content: center;
+  padding: 0;
+  transform: none;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__art::before {
+  display: none;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__words {
+  flex: 1 1 360px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__tag {
+  margin-top: 0;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__title {
+  font-family: var(--font-hand);
+  font-weight: 400;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__what {
+  margin-bottom: 12px;
+}
+
+/* The next toy's sign-up reads as a pencilled link, not a button. */
+:is([data-layout='notebook'], :root:not([data-layout])) .toy--next .toy__play {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  min-height: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* Why: a short letter, then the three facts in the margin. */
+:is([data-layout='notebook'], :root:not([data-layout])) .why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 70px;
+  padding: 100px 0 80px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .why__head {
+  flex: 1 1 420px;
+  max-width: 640px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .why__title {
+  font-family: var(--font-hand);
+  font-size: 32px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .why__body {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .why__facts {
+  flex: 1 1 280px;
+  margin: 56px 0 0;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .why__fact {
+  border-bottom: 1px dashed var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 12px 0;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .why__fact-label {
+  color: var(--accent);
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* The notes in the margin need the margin: only on wide screens. */
+@media (min-width: 1100px) {
+  :is([data-layout='notebook'], :root:not([data-layout])) .toy__scribble {
+    display: block;
+  }
+}
+
+@media (max-width: 860px) {
+  :is([data-layout='notebook'], :root:not([data-layout])) .intro {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .tip {
+    flex-basis: auto;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 650px) {
+  :is([data-layout='notebook'], :root:not([data-layout])) .intro {
+    padding-top: 24px;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .intro__lead,
+  :is([data-layout='notebook'], :root:not([data-layout])) .why__body {
+    font-size: 17px;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .toys {
+    gap: 56px;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .toy--next {
+    padding: 22px 18px;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .why {
+    padding: 70px 0 56px;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .why__facts {
+    margin-top: 0;
+  }
+}

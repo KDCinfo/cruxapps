@@ -1,0 +1,307 @@
+/* Look: Field guide. A naturalist's book: each toy a plate, its picture framed and captioned, its entry set beside it,
+   the plates alternating sides; a fleuron between the sections, and the facts numbered in Roman numerals. */
+
+[data-layout='fieldguide'] {
+  --display-tracking: 0;
+  --display-weight: 400;
+  --font-display: var(--font-fell);
+  --font-text: var(--font-crimson);
+}
+
+[data-layout='fieldguide'] .site-header {
+  border-bottom: 3px double var(--ink);
+}
+
+[data-layout='fieldguide'] .site-nav {
+  font-size: 18px;
+  font-style: italic;
+}
+
+[data-layout='fieldguide'] .looks {
+  border-top: 0;
+}
+
+[data-layout='fieldguide'] .intro {
+  margin: 0 auto;
+  max-width: 780px;
+  padding: 56px 0 30px;
+  text-align: center;
+}
+
+[data-layout='fieldguide'] .intro__title {
+  font-size: clamp(40px, 5.6vw, 64px);
+  line-height: 1.1;
+}
+
+[data-layout='fieldguide'] .intro__title mark {
+  font-style: italic;
+}
+
+[data-layout='fieldguide'] .intro__lead {
+  font-size: 21px;
+  font-style: italic;
+  margin: 0 auto 24px;
+  max-width: 620px;
+}
+
+[data-layout='fieldguide'] .tip {
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  display: inline-block;
+  font-size: 18px;
+  padding: 8px 6px;
+}
+
+/* A printer's pointing hand before the tip (decoration, so an empty alternative for screen readers). */
+[data-layout='fieldguide'] .tip::before {
+  color: var(--accent);
+  content: '☞ ';
+  content: '☞ ' / '';
+}
+
+[data-layout='fieldguide'] .tip p {
+  display: inline;
+}
+
+[data-layout='fieldguide'] .tip p + p::before {
+  content: ' ';
+}
+
+/* The plates: picture and entry side by side, alternating sides down the page. */
+[data-layout='fieldguide'] .toys {
+  flex-direction: column;
+  gap: 72px;
+  padding: 44px 0 0;
+}
+
+[data-layout='fieldguide'] .toy {
+  align-items: flex-start;
+  display: flex;
+  gap: 44px;
+}
+
+[data-layout='fieldguide'] .toy:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+[data-layout='fieldguide'] .toy__art {
+  background: var(--surface);
+  border: 3px double var(--ink);
+  flex: 0 1 52%;
+  padding: 14px;
+}
+
+[data-layout='fieldguide'] .toy--tall .toy__art {
+  flex-basis: 38%;
+}
+
+[data-layout='fieldguide'] .toy--tall .toy__art img {
+  margin: 0 auto;
+  max-height: 440px;
+  width: auto;
+}
+
+[data-layout='fieldguide'] .toy__caption {
+  color: var(--muted);
+  display: block;
+  font-family: var(--font-fell);
+  font-size: 17px;
+  font-style: italic;
+  padding-top: 10px;
+  text-align: center;
+}
+
+[data-layout='fieldguide'] .toy__words {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+[data-layout='fieldguide'] .toy__tag {
+  color: var(--accent);
+  font-family: var(--font-fell);
+  font-size: 18px;
+  font-style: italic;
+  margin: 0 0 6px;
+}
+
+[data-layout='fieldguide'] .toy__no::after {
+  content: ' —';
+}
+
+[data-layout='fieldguide'] .toy__title {
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0 0 4px;
+}
+
+[data-layout='fieldguide'] .toy__line {
+  font-size: 19px;
+  font-style: italic;
+  margin: 0 0 16px;
+}
+
+[data-layout='fieldguide'] .toy__what {
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+[data-layout='fieldguide'] .toy__detail {
+  color: var(--accent);
+  font-size: 18px;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+/* Its subjects, as a specimen's classification. */
+[data-layout='fieldguide'] .toy__category {
+  font-size: 17px;
+  font-variant: small-caps;
+  margin: 0 0 20px;
+}
+
+[data-layout='fieldguide'] .toy__play {
+  border-radius: 0;
+  font-family: var(--font-fell);
+  font-size: 18px;
+}
+
+[data-layout='fieldguide'] .toy__print summary {
+  color: var(--muted);
+  font-size: 16px;
+  font-style: italic;
+}
+
+[data-layout='fieldguide'] .toy__print p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* The next toy: a plate still to be engraved. */
+[data-layout='fieldguide'] .toy--next {
+  align-items: center;
+}
+
+[data-layout='fieldguide'] .toy--next .toy__art {
+  align-items: center;
+  border: 2px dashed var(--muted);
+  color: var(--muted);
+  display: flex;
+  flex-basis: 38%;
+  font-family: var(--font-fell);
+  font-size: 88px;
+  justify-content: center;
+  min-height: 220px;
+}
+
+[data-layout='fieldguide'] .toy--next .toy__play {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-style: italic;
+  min-height: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* Why: under a double rule with a fleuron on it; the facts numbered I, II, III. */
+[data-layout='fieldguide'] .why {
+  border-top: 3px double var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 60px;
+  margin-top: 96px;
+  padding: 60px 0 80px;
+  position: relative;
+}
+
+[data-layout='fieldguide'] .why::before {
+  background: var(--page);
+  color: var(--accent);
+  content: '\2766\FE0E';
+  content: '\2766\FE0E' / '';
+  font-size: 30px;
+  left: 50%;
+  line-height: 1;
+  padding: 0 16px;
+  position: absolute;
+  top: -18px;
+  transform: translateX(-50%);
+}
+
+[data-layout='fieldguide'] .why__head {
+  flex: 1 1 380px;
+}
+
+[data-layout='fieldguide'] .why__title {
+  font-size: 42px;
+}
+
+[data-layout='fieldguide'] .why__body {
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+[data-layout='fieldguide'] .why__facts {
+  counter-reset: fact;
+  flex: 1 1 340px;
+}
+
+[data-layout='fieldguide'] .why__fact {
+  counter-increment: fact;
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 12px 0 12px 46px;
+  position: relative;
+}
+
+[data-layout='fieldguide'] .why__fact + .why__fact {
+  border-top: 1px solid var(--line);
+}
+
+[data-layout='fieldguide'] .why__fact::before {
+  color: var(--accent);
+  content: counter(fact, upper-roman) '.';
+  content: counter(fact, upper-roman) '.' / '';
+  font-family: var(--font-fell);
+  font-size: 21px;
+  left: 0;
+  position: absolute;
+  top: 11px;
+}
+
+[data-layout='fieldguide'] .why__fact-label {
+  font-family: var(--font-fell);
+  font-size: 22px;
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+[data-layout='fieldguide'] .site-footer {
+  border-top: 3px double var(--ink);
+}
+
+@media (max-width: 760px) {
+  [data-layout='fieldguide'] .toy,
+  [data-layout='fieldguide'] .toy:nth-child(even) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  [data-layout='fieldguide'] .toy__art,
+  [data-layout='fieldguide'] .toy--tall .toy__art,
+  [data-layout='fieldguide'] .toy--next .toy__art {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  [data-layout='fieldguide'] .toy--tall .toy__art img {
+    max-height: 380px;
+  }
+
+  [data-layout='fieldguide'] .toy__title {
+    font-size: 34px;
+  }
+}

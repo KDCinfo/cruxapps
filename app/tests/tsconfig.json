@@ -1,0 +1,23 @@
+{
+  // Tests (Vitest and Playwright), tool configs and scripts, typechecked with the app (see the root tsconfig.json).
+  // Tests import only pure modules, through the same aliases the app uses.
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "module": "preserve",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "#server/*": ["../server/*"],
+      "#shared/*": ["../shared/*"],
+      "~/*": ["../app/*"]
+    },
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ESNext",
+    "types": ["node"],
+    "verbatimModuleSyntax": true
+  },
+  "include": ["./**/*.ts", "../scripts/**/*.ts", "../vitest.config.ts", "../playwright.config.ts", "../playwright.workers.config.ts"]
+}

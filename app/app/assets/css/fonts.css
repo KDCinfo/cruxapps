@@ -1,0 +1,43 @@
+/* The looks' fonts, self-hosted from their @fontsource packages (all under the SIL Open Font License). Vite bundles the
+   files with the site, so they load from its own origin, as the content security policy requires. Latin only: the
+   words are English. A browser downloads a face only once a page uses it, so a visitor gets just the current look's.
+   Which look uses which font is in tokens.css. */
+
+/* Notebook: a hand for the notes, Charis (Charter's open descendant) for everything else. */
+@import '@fontsource/patrick-hand/latin-400.css';
+@import '@fontsource/charis-sil/latin-400.css';
+@import '@fontsource/charis-sil/latin-400-italic.css';
+@import '@fontsource/charis-sil/latin-700.css';
+
+/* Toy box: Arvo's chunky slab for headings, Nunito Sans for everything else. */
+@import '@fontsource/arvo/latin-700.css';
+@import '@fontsource-variable/nunito-sans/wght.css';
+@import '@fontsource-variable/nunito-sans/wght-italic.css';
+
+/* Cabinet: Libre Caslon for display and text, Courier Prime for the typed labels. */
+@import '@fontsource/libre-caslon-display/latin-400.css';
+@import '@fontsource/libre-caslon-text/latin-400.css';
+@import '@fontsource/libre-caslon-text/latin-400-italic.css';
+@import '@fontsource/libre-caslon-text/latin-700.css';
+@import '@fontsource/courier-prime/latin-400.css';
+
+/* Field guide: IM Fell English (a seventeenth-century book face) for headings and captions, Crimson Pro for the rest. */
+@import '@fontsource/im-fell-english/latin-400.css';
+@import '@fontsource/im-fell-english/latin-400-italic.css';
+@import '@fontsource-variable/crimson-pro/wght.css';
+@import '@fontsource-variable/crimson-pro/wght-italic.css';
+
+/* Postcards: Caveat's handwriting, with the toy box's Nunito Sans for the printed parts. */
+@import '@fontsource-variable/caveat/wght.css';
+
+/* Trading cards: Barlow Condensed for names and numbers, Barlow for the rest. */
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-400-italic.css';
+@import '@fontsource/barlow/latin-600.css';
+
+/* Almanac: Old Standard, a nineteenth-century newspaper face. */
+@import '@fontsource/old-standard-tt/latin-400.css';
+@import '@fontsource/old-standard-tt/latin-400-italic.css';
+@import '@fontsource/old-standard-tt/latin-700.css';

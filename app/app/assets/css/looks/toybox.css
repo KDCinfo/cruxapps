@@ -1,0 +1,357 @@
+/* Look: Toy box. Chunky slab type and big rounded tiles, each toy in its own colors (tokens.css), the next one in the
+   palette's fill. A toy without colors of its own gets the palette's surface. */
+
+[data-layout='toybox'] {
+  --display-tracking: -1px;
+  --display-weight: 700;
+  --font-display: var(--font-slab);
+  --font-text: var(--font-nunito);
+}
+
+[data-layout='toybox'] .site-nav {
+  font-weight: 600;
+  gap: 4px;
+}
+
+[data-layout='toybox'] .site-nav a {
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+[data-layout='toybox'] .site-nav a:hover {
+  background: var(--surface);
+}
+
+[data-layout='toybox'] .looks {
+  border: 0;
+}
+
+[data-layout='toybox'] .intro {
+  padding: 30px 0 34px;
+}
+
+[data-layout='toybox'] .intro__title {
+  font-size: clamp(44px, 7vw, 88px);
+  letter-spacing: -1.5px;
+  line-height: 0.98;
+  max-width: 920px;
+}
+
+[data-layout='toybox'] .intro__lead {
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  max-width: 600px;
+}
+
+[data-layout='toybox'] .tip {
+  background: var(--surface);
+  border-radius: 999px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 0 6px;
+  padding: 8px 18px;
+}
+
+/* The tiles. */
+[data-layout='toybox'] .toys {
+  gap: 22px;
+}
+
+[data-layout='toybox'] .toy {
+  background: var(--surface);
+  border-radius: 22px;
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+[data-layout='toybox'] .toy--wide {
+  flex-basis: 560px;
+}
+
+[data-layout='toybox'] .toy:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+
+/* The picture keeps its own shape; when tiles in a row differ in height, the words take up the difference. */
+[data-layout='toybox'] .toy__art {
+  flex: none;
+}
+
+[data-layout='toybox'] .toy--wide .toy__art img {
+  width: 100%;
+}
+
+[data-layout='toybox'] .toy--tall .toy__art {
+  padding: 26px 26px 0;
+}
+
+[data-layout='toybox'] .toy--tall .toy__art img {
+  border-radius: 12px;
+  margin: 0 auto;
+  max-height: 330px;
+  width: auto;
+}
+
+[data-layout='toybox'] .toy__words {
+  flex: 1 1 auto;
+  padding: 24px 30px 30px;
+}
+
+[data-layout='toybox'] .toy__tag {
+  background: var(--fill);
+  border-radius: 999px;
+  color: var(--on-fill);
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+}
+
+[data-layout='toybox'] .toy__no {
+  display: none;
+}
+
+[data-layout='toybox'] .toy__title {
+  font-size: 38px;
+  line-height: 1.02;
+  margin: 0 0 8px;
+}
+
+[data-layout='toybox'] .toy__line {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+[data-layout='toybox'] .toy__what {
+  font-size: 16px;
+  margin: 0 0 10px;
+  max-width: 520px;
+}
+
+[data-layout='toybox'] .toy__detail {
+  font-size: 15px;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+[data-layout='toybox'] .toy__category {
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+[data-layout='toybox'] .toy__play {
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 22px;
+}
+
+/* The Singing Orrery: its own night sky. */
+[data-layout='toybox'] .toy--singing-orrery {
+  background: var(--orrery-bg);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--orrery-ink);
+}
+
+[data-layout='toybox'] .toy--singing-orrery .toy__tag {
+  background: var(--orrery-tag);
+  color: var(--orrery-bg);
+}
+
+[data-layout='toybox'] .toy--singing-orrery .toy__what,
+[data-layout='toybox'] .toy--singing-orrery .toy__category,
+[data-layout='toybox'] .toy--singing-orrery .toy__print {
+  color: var(--orrery-muted);
+}
+
+[data-layout='toybox'] .toy--singing-orrery .toy__play {
+  background: var(--orrery-ink);
+  border-color: var(--orrery-ink);
+  color: var(--orrery-bg);
+}
+
+/* Clock of Ages: its own cream and brass. */
+[data-layout='toybox'] .toy--clock-of-ages {
+  background: var(--clock-bg);
+  color: var(--clock-ink);
+}
+
+[data-layout='toybox'] .toy--clock-of-ages .toy__tag {
+  background: var(--clock-tag);
+  color: var(--on-fill);
+}
+
+[data-layout='toybox'] .toy--clock-of-ages .toy__category {
+  color: var(--clock-ink);
+}
+
+[data-layout='toybox'] .toy--clock-of-ages .toy__play {
+  background: var(--clock-ink);
+  border-color: var(--clock-ink);
+  color: var(--clock-bg);
+}
+
+[data-layout='toybox'] .toy--singing-orrery .toy__play:hover,
+[data-layout='toybox'] .toy--clock-of-ages .toy__play:hover {
+  filter: brightness(1.12);
+}
+
+/* The next toy: a wide tile in the palette's own fill. */
+[data-layout='toybox'] .toy--next {
+  align-items: center;
+  background: var(--fill);
+  color: var(--on-fill);
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  padding: 28px 34px;
+}
+
+[data-layout='toybox'] .toy--next .toy__art {
+  align-items: center;
+  border: 3px dashed currentColor;
+  border-radius: 18px;
+  display: flex;
+  flex: 0 0 92px;
+  font-family: var(--font-slab);
+  font-size: 52px;
+  height: 92px;
+  justify-content: center;
+}
+
+[data-layout='toybox'] .toy--next .toy__words {
+  align-items: center;
+  display: flex;
+  flex: 1 1 500px;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  padding: 0;
+}
+
+[data-layout='toybox'] .toy--next .toy__tag {
+  display: none;
+}
+
+[data-layout='toybox'] .toy--next .toy__title {
+  flex: 1 1 100%;
+  font-size: 30px;
+  margin: 0;
+}
+
+[data-layout='toybox'] .toy--next .toy__what {
+  flex: 1 1 300px;
+  margin: 0;
+}
+
+[data-layout='toybox'] .toy--next .toy__play {
+  background: var(--on-fill);
+  border-color: var(--on-fill);
+  color: var(--fill);
+}
+
+/* Why: the three facts, big and plain. */
+[data-layout='toybox'] .why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 60px;
+  padding: 100px 0 90px;
+}
+
+[data-layout='toybox'] .why__head {
+  flex: 1 1 300px;
+}
+
+[data-layout='toybox'] .why__title {
+  font-size: 44px;
+  line-height: 1.02;
+}
+
+[data-layout='toybox'] .why__body {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+[data-layout='toybox'] .why__facts {
+  display: flex;
+  flex: 1.4 1 480px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-layout='toybox'] .why__fact {
+  align-items: baseline;
+  background: var(--surface);
+  border-radius: 16px;
+  display: flex;
+  font-size: 18px;
+  gap: 16px;
+  line-height: 1.45;
+  padding: 18px 22px;
+}
+
+[data-layout='toybox'] .why__fact-label {
+  color: var(--accent);
+  flex: 0 0 104px;
+  font-family: var(--font-slab);
+  font-size: 24px;
+}
+
+[data-layout='toybox'] .site-footer {
+  border-top: 2px solid var(--ink);
+}
+
+@media (max-width: 650px) {
+  [data-layout='toybox'] .intro__lead {
+    font-size: 17px;
+  }
+
+  [data-layout='toybox'] .tip {
+    border-radius: 14px;
+  }
+
+  [data-layout='toybox'] .toy {
+    border-radius: 18px;
+  }
+
+  [data-layout='toybox'] .toy__title {
+    font-size: 32px;
+  }
+
+  [data-layout='toybox'] .toy__words {
+    padding: 20px 22px 24px;
+  }
+
+  [data-layout='toybox'] .toy--next {
+    padding: 24px 22px;
+  }
+
+  [data-layout='toybox'] .why {
+    padding: 70px 0 60px;
+  }
+
+  [data-layout='toybox'] .why__title {
+    font-size: 36px;
+  }
+
+  [data-layout='toybox'] .why__fact {
+    flex-direction: column;
+    font-size: 16px;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layout='toybox'] .toy:hover {
+    transform: none;
+  }
+}

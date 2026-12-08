@@ -1,0 +1,41 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Dependencies and build output (Node, Nuxt)
+node_modules/
+.nuxt/
+.output/
+.wrangler/
+.data/
+.nitro/
+.cache/
+dist/
+logs/
+*.log
+*.tsbuildinfo
+
+# Wrangler: app/wrangler.jsonc is generated. `npm run build:staging` / `npm run build:prod` copy the
+# committed app/wrangler-staging.jsonc or app/wrangler-prod.jsonc to it before building.
+wrangler.json*
+
+# Secrets: real env files never get committed; *.example templates do.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Claude Code: personal settings and session worktrees stay local.
+.claude/settings.local.json
+.claude/worktrees/
+
+# Private notes: should never be a part of this public repo (.agent/rules/00-global-rules.md).
+/_dev-notes/
