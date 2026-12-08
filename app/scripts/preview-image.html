@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- The picture a shared link shows (public/og/site.png), drawn at 1200 by 630. Not a page of the site:
      scripts/make-preview-image.ts opens it in a browser and photographs it. It wears the notebook look (the one a page
-     wears without script) in the Lilac palette, with the home page's heading and both toys as taped photos. Its
+     wears without script) in the Lilac palette, with the home page's heading and the toys as taped photos. Its
      words repeat the home page's (COPY.home in app/constants/copy.ts), so revisit it when they change or a toy joins. -->
 <html lang="en">
   <head>
@@ -132,32 +132,39 @@
         text-align: center;
       }
 
+      /* Three photos on the right half, overlapping a little as they would on a page: the Orrery above, The Long Drift
+         below, and the clock pinned over both at the edge. */
       .photo--orrery {
-        left: 690px;
-        top: 70px;
+        left: 668px;
+        top: 52px;
         transform: rotate(2deg);
       }
 
-      /* Written to the right, clear of the clock's photo. */
-      .photo--orrery figcaption {
-        padding-right: 16px;
-        text-align: right;
-      }
-
       .photo--orrery img {
-        height: 231px;
-        width: 440px;
+        height: 179px;
+        width: 340px;
       }
 
       .photo--clock {
-        left: 712px;
-        top: 290px;
-        transform: rotate(-3deg);
+        left: 990px;
+        top: 96px;
+        transform: rotate(4deg);
       }
 
       .photo--clock img {
-        height: 230px;
-        width: 208px;
+        height: 177px;
+        width: 160px;
+      }
+
+      .photo--drift {
+        left: 690px;
+        top: 356px;
+        transform: rotate(-2.5deg);
+      }
+
+      .photo--drift img {
+        height: 179px;
+        width: 340px;
       }
     </style>
   </head>
@@ -178,6 +185,10 @@
     <figure class="photo photo--orrery">
       <img src="/public/images/toys/singing-orrery.jpg" alt="">
       <figcaption>The Singing Orrery</figcaption>
+    </figure>
+    <figure class="photo photo--drift">
+      <img src="/public/images/toys/the-long-drift.jpg" alt="">
+      <figcaption>The Long Drift</figcaption>
     </figure>
     <figure class="photo photo--clock">
       <img src="/public/images/toys/clock-of-ages.jpg" alt="">

@@ -1,7 +1,8 @@
 // The collection: one entry per toy, in the order the home page lists them. Adding a toy is adding
 //   an entry here (and its picture in public/images/toys/); tests/unit/toys.test.ts checks every
-//   entry. It can also bring its own colors to the toy box look (assets/css/looks/toybox.css), and
-//   COPY.home.tip may want to mention it. A live toy's site also gets a row on /updates, /privacy,
+//   entry. It can also bring its own colors to the toy box's tiles and the trading cards' frames
+//   (tokens.css, then assets/css/looks/toybox.css and cards.css), and COPY.home.tip, COPY.home.intro,
+//   COPY.pages.homeDescription and the share picture (scripts/preview-image.html) may want to mention it. A live toy's site also gets a row on /updates, /privacy,
 //   and /terms, which link to its own pages.
 //
 // Every word here is shown as text (Vue escapes it), never parsed as HTML.
@@ -88,6 +89,23 @@ export const TOYS: readonly Toy[] = [
     detail: 'A little time travel. No machine required.',
     note: 'Daily games and time exploration are all free. Keepsakes and membership perks are likely to be added.',
     notes: { caption: 'fourteen floors down to the sundial', scribble: 'drag the brass knob' },
+  },
+  {
+    id: 'the-long-drift',
+    number: '03',
+    title: 'The Long Drift',
+    category: 'Oceanography · Real data · Shared ocean',
+    tag: 'Throw a bottle',
+    subtitle: 'A bottle adrift\non real ocean currents.',
+    status: 'live',
+    url: 'https://thelongdrift.com',
+    cta: 'Play The Long Drift',
+    image: { src: '/images/toys/the-long-drift.jpg', height: 630, width: 1200 },
+    alt: 'The Long Drift: a dark night sea with faint current lines, and one bottle’s track of warm points of light curving across it.',
+    description: 'Throw a bottle from a shore and let the real currents carry it. Find out (in weeks, months, or years) where in the world it washes up, and comb your own coast for other people’s bottles.',
+    detail: 'Real currents. One shared ocean.',
+    note: 'One bottle a day, the drift lab, and landing emails are all free. Tips are optional and bring no perks.',
+    notes: { caption: 'one bottle’s long way round', scribble: 'the sea moves every hour!' },
   },
 ];
 

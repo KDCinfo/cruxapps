@@ -81,6 +81,10 @@
   background: var(--clock-tag);
 }
 
+[data-layout='cards'] .toy--the-long-drift {
+  background: var(--drift-bg);
+}
+
 /* The words' box steps aside so its parts can sit around the picture, in card order. */
 [data-layout='cards'] .toy__words {
   display: contents;
@@ -139,6 +143,10 @@
 
 [data-layout='cards'] .toy--clock-of-ages .toy__art {
   background: var(--clock-bg);
+}
+
+[data-layout='cards'] .toy--the-long-drift .toy__art {
+  background: var(--drift-art);
 }
 
 [data-layout='cards'] .toy__art img {

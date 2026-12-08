@@ -168,7 +168,7 @@ Custom CSS with design tokens; no Tailwind. The global stylesheets live in `app/
 - **Looks:** every rule in a look's stylesheet starts with its `[data-layout='...']` selector
   (the notebook's with `:is([data-layout='notebook'], :root:not([data-layout]))`, as the no-script
   default). A look restyles shared classes; it never needs markup of its own. A toy's own colors
-  (the toy box's tiles) key on its `toy--{id}` class.
+  (the toy box's tiles, the trading cards' frames) key on its `toy--{id}` class.
 - **Naming:** BEM (`.toy__title`, `.toy--next`); states are modifiers, not `is-*` classes. Utilities
   (`.visually-hidden`, `.no-wrap`, `.wrap`) live in `base.css`.
 - **Scoped vs. global:** default to scoped. Promote a rule to a global file only when it's

@@ -123,6 +123,55 @@ test.describe('the look chooser', () => {
   });
 });
 
+// The looks whose cards set the picture beside the words when a card has a wide row to itself (a container query on
+// the card): the notebook and the toy box. Elsewhere the looks lay every card out the same way at every width.
+const SIDE_BY_SIDE_LOOKS = ['notebook', 'toybox'] as const;
+
+// Where each toy's picture sits against its words, and the top of its card (to tell which cards share a row). Layout
+// boxes, not drawn ones: a look's tilt (the notebook's photos) would make a picture's drawn box overlap its words.
+function cardLayouts(page: Page): Promise<{ beside: boolean; id: string; stacked: boolean; top: number }[]> {
+  return page.evaluate((ids) => ids.map((id) => {
+    const card = document.getElementById(id)!;
+    const art = card.querySelector<HTMLElement>('.toy__art')!;
+    const words = card.querySelector<HTMLElement>('.toy__words')!;
+    return {
+      beside: art.offsetLeft + art.offsetWidth <= words.offsetLeft,
+      id,
+      stacked: art.offsetTop + art.offsetHeight <= words.offsetTop,
+      top: card.offsetTop,
+    };
+  }), TOYS.map((toy) => toy.id));
+}
+
+test.describe('a card with a wide row to itself', () => {
+  for (const look of SIDE_BY_SIDE_LOOKS) {
+    test(`${look}: sets its picture beside its words; a card sharing its row, or on a phone, stacks them`, async ({ page }) => {
+      await page.addInitScript(({ id, key }) => localStorage.setItem(key, id), { id: look, key: LOOK_STORAGE_KEY });
+
+      // Wide: two cards to a row, so a toy left over has a row to itself, and only it sits side by side.
+      await page.setViewportSize({ height: 900, width: 1280 });
+      await page.goto(PATHS.home);
+      const wide = await cardLayouts(page);
+      for (const card of wide) {
+        const alone = wide.filter((other) => other.top === card.top).length === 1;
+        expect(alone ? card.beside : card.stacked, `${look} at 1280: ${card.id}`).toBe(true);
+      }
+
+      // Mid-sized: one card to a row, and every card wide enough to sit side by side.
+      await page.setViewportSize({ height: 900, width: 900 });
+      for (const card of await cardLayouts(page)) {
+        expect(card.beside, `${look} at 900: ${card.id}`).toBe(true);
+      }
+
+      // A phone: every card stacked.
+      await page.setViewportSize({ height: 800, width: 390 });
+      for (const card of await cardLayouts(page)) {
+        expect(card.stacked, `${look} at 390: ${card.id}`).toBe(true);
+      }
+    });
+  }
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

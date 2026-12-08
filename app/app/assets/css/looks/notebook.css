@@ -73,6 +73,37 @@
   position: relative;
 }
 
+/* A toy with a wide row to itself (an odd one out, or every toy on a mid-sized screen) sets its photo beside its
+   words, rather than one photo across the page. The card is a container, so this goes by the card's own width. The
+   photo and the words wrap onto lines of their own otherwise, kept together at the top of a card taller than them. */
+:is([data-layout='notebook'], :root:not([data-layout])) .toy:not(.toy--next) {
+  align-content: flex-start;
+  align-items: center;
+  column-gap: 56px;
+  container: toy / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+:is([data-layout='notebook'], :root:not([data-layout])) .toy:not(.toy--next) > .toy__art,
+:is([data-layout='notebook'], :root:not([data-layout])) .toy:not(.toy--next) > .toy__words {
+  flex: 1 1 100%;
+}
+
+@container toy (min-width: 760px) {
+  :is([data-layout='notebook'], :root:not([data-layout])) .toy:not(.toy--next) > .toy__art {
+    flex: 0 1 54%;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .toy:not(.toy--next) > .toy__words {
+    flex: 1 1 0;
+  }
+
+  :is([data-layout='notebook'], :root:not([data-layout])) .toy:not(.toy--next) .toy__tag {
+    margin-top: 0;
+  }
+}
+
 :is([data-layout='notebook'], :root:not([data-layout])) .toy__art {
   background: #ffffff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 14px 24px -14px rgba(0, 0, 0, 0.5);

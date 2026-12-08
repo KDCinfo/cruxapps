@@ -64,6 +64,9 @@ describe('the site\'s colours', () => {
       ['orrery-bg', 'orrery-tag'],
       ['clock-ink', 'clock-bg'],
       ['on-fill', 'clock-tag'],
+      ['drift-ink', 'drift-bg'],
+      ['drift-muted', 'drift-bg'],
+      ['drift-bg', 'drift-tag'],
     ];
     for (const [text, behind] of pairs) {
       expect(contrast(token(text!), token(behind!)), `--${text} on --${behind}`).toBeGreaterThanOrEqual(TEXT);

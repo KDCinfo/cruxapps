@@ -78,6 +78,41 @@
   transform: translateY(-4px) rotate(-0.4deg);
 }
 
+/* A tile with a wide row to itself (an odd one out, or every tile on a mid-sized screen) sets its picture beside its
+   words, rather than one picture across the page. The tile is a container, so this goes by the tile's own width. The
+   picture and the words wrap onto lines of their own otherwise, the first line only as tall as the picture. */
+[data-layout='toybox'] .toy:not(.toy--next) {
+  align-content: flex-start;
+  container: toy / inline-size;
+  flex-flow: row wrap;
+}
+
+[data-layout='toybox'] .toy:not(.toy--next) > .toy__art,
+[data-layout='toybox'] .toy:not(.toy--next) > .toy__words {
+  flex: 1 1 100%;
+}
+
+@container toy (min-width: 800px) {
+  [data-layout='toybox'] .toy:not(.toy--next) {
+    align-content: center;
+  }
+
+  [data-layout='toybox'] .toy:not(.toy--next) > .toy__art {
+    align-self: center;
+    flex: 0 1 55%;
+    padding: 30px 0 30px 30px;
+  }
+
+  [data-layout='toybox'] .toy:not(.toy--next) > .toy__words {
+    align-self: center;
+    flex: 1 1 0;
+  }
+
+  [data-layout='toybox'] .toy:not(.toy--next) .toy__art img {
+    border-radius: 12px;
+  }
+}
+
 /* The picture keeps its own shape; when tiles in a row differ in height, the words take up the difference. */
 [data-layout='toybox'] .toy__art {
   flex: none;
@@ -199,8 +234,32 @@
   color: var(--clock-bg);
 }
 
+/* The Long Drift: its own deep sea. */
+[data-layout='toybox'] .toy--the-long-drift {
+  background: var(--drift-bg);
+  color: var(--drift-ink);
+}
+
+[data-layout='toybox'] .toy--the-long-drift .toy__tag {
+  background: var(--drift-tag);
+  color: var(--drift-bg);
+}
+
+[data-layout='toybox'] .toy--the-long-drift .toy__what,
+[data-layout='toybox'] .toy--the-long-drift .toy__category,
+[data-layout='toybox'] .toy--the-long-drift .toy__print {
+  color: var(--drift-muted);
+}
+
+[data-layout='toybox'] .toy--the-long-drift .toy__play {
+  background: var(--drift-ink);
+  border-color: var(--drift-ink);
+  color: var(--drift-bg);
+}
+
 [data-layout='toybox'] .toy--singing-orrery .toy__play:hover,
-[data-layout='toybox'] .toy--clock-of-ages .toy__play:hover {
+[data-layout='toybox'] .toy--clock-of-ages .toy__play:hover,
+[data-layout='toybox'] .toy--the-long-drift .toy__play:hover {
   filter: brightness(1.12);
 }
 

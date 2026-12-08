@@ -1,10 +1,13 @@
-// The collection's list (app/constants/toys.ts): every toy complete, its picture on disk at the size it says, and
-// only a live toy with a real https site linking out.
-import { existsSync, readFileSync } from 'node:fs';
+// The collection's list (app/constants/toys.ts): every toy complete, its picture on disk at the size it says, only a
+// live toy with a real https site linking out, and no look keeping colors for a toy that isn't in it.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LIVE_TOYS, TOYS } from '~/constants/toys';
 
 const PUBLIC = new URL('../../public/', import.meta.url);
+const LOOKS = new URL('../../app/assets/css/looks/', import.meta.url);
+// The card's own modifiers (components/ToyItem.vue, pages/index.vue), which aren't a toy's id.
+const CARD_MODIFIERS = new Set(['next', 'tall', 'wide']);
 
 // A JPEG's pixel size, from its start-of-frame marker (no image library needed).
 function jpegSize(bytes: Uint8Array): { height: number; width: number } | null {
@@ -54,6 +57,18 @@ describe('the collection', () => {
       }
     }
     expect(LIVE_TOYS.map((toy) => toy.id)).toEqual(TOYS.filter((toy) => toy.status === 'live').map((toy) => toy.id));
+  });
+
+  it('names only toys in the collection in the looks\' toy-specific rules', () => {
+    const ids = new Set(TOYS.map((toy) => toy.id));
+    for (const file of readdirSync(LOOKS).filter((name) => name.endsWith('.css'))) {
+      const css = readFileSync(new URL(file, LOOKS), 'utf8');
+      for (const [, id] of css.matchAll(/\.toy--([a-z0-9-]+)/g)) {
+        if (!CARD_MODIFIERS.has(id!)) {
+          expect(ids.has(id!), `${file}: .toy--${id}`).toBe(true);
+        }
+      }
+    }
   });
 
   it('has every toy\'s picture on disk, at the size the list gives', () => {

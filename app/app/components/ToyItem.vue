@@ -2,7 +2,7 @@
 // One toy in the collection, as a card: its picture, its label, name and words, the way to play it, and its small
 // print behind a native <details>. Every word is in the prerendered HTML. The card's markup is the same in every look;
 // the looks (assets/css/looks/) lay it out, and only the notebook shows the pencilled notes. A toy with its own colors
-// gets them in the toy box look through its `toy--{id}` class.
+// gets them in the toy box and trading cards looks through its `toy--{id}` class.
 import type { Toy } from '~/constants/toys';
 import { COPY } from '~/constants/copy';
 

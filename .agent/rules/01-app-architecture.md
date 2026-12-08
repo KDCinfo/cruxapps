@@ -16,11 +16,12 @@ Cruxially is the umbrella site for a collection of educational web toys and puzz
 ## The Cruxially collection
 
 - **The toys:** The Singing Orrery (`singingorrery.com`, the first, whose folder and Claude project
-  are a misnomer and inadvertently became named `cruxially`), and Clock of Ages (`clockofages.com`).
-  Two more are being built in their own repos: The Long Drift (`cruxapps/c3b1`) and A Fair Guess
-  (`cruxapps/c3b2`), both working titles. Each toy has its own domain, contact address, terms,
-  privacy page, updates and Worker.
-- **Each toy is a way of seeing:** the Orrery is harmony, Clock of Ages is time.
+  are a misnomer and inadvertently became named `cruxially`), Clock of Ages (`clockofages.com`),
+  and The Long Drift (`thelongdrift.com`, built in `cruxapps/c3b1`; joined the collection here
+  2026-12-07). A fourth, A Fair Guess (`cruxapps/c3b2`, a working title), is being built in its own
+  repo. Each toy has its own domain, contact address, terms, privacy page, updates and Worker.
+- **Each toy is a way of seeing:** the Orrery is harmony, Clock of Ages is time, and The Long Drift
+  is motion.
 - **The collection's shared set-up:** one Stripe account for every toy, billed as Cruxially; one
   Resend account, with every site's list kept apart by its own topic; and one sending domain,
   `cruxially.com` (decided 2026-11-25: `clockofages.com` was removed from Resend and `cruxially.com`

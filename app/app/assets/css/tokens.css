@@ -26,10 +26,18 @@
   /* The notebook's sticky note. */
   --tip: #fff1c4;
 
-  /* Each toy's own colors, for the toy box's tiles (assets/css/looks/toybox.css). A new toy can add its own set. */
+  /* Each toy's own colors, for the toy box's tiles and the trading cards' frames (assets/css/looks/toybox.css,
+     cards.css). A new toy can add its own set. */
   --clock-bg: #efe4cc;
   --clock-ink: #3d2812;
   --clock-tag: #8a5a24;
+  /* The Long Drift: a deep sea, with a sea-glass label. --drift-art is its picture's own night sea, for the room a
+     look leaves around the picture (never behind words). */
+  --drift-art: #060d15;
+  --drift-bg: #0f3a40;
+  --drift-ink: #e8f4f1;
+  --drift-muted: #b0cdca;
+  --drift-tag: #9ed9c8;
   --orrery-bg: #0b0f18;
   --orrery-ink: #f3e3c3;
   --orrery-muted: #a9b0c0;
