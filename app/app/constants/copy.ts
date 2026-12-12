@@ -4,6 +4,8 @@
 import { CONTACT_EMAIL, OPERATOR, OPERATOR_SITE, SITE_DOMAIN, SITE_NAME } from '#shared/constants/site';
 
 export const COPY = {
+  // The skip link (components/SkipLink.vue): past the header, to the page's own content.
+  skip: 'Skip to content',
   // The header and footer every page shares (components/SiteHeader.vue, SiteFooter.vue).
   nav: {
     label: 'Main navigation',

@@ -143,6 +143,10 @@ Production builds send a strict content security policy, and it's enforced. So:
   `tests/unit/contrast.test.ts`
   reads the tokens and checks them; a new text color or surface joins that test.
   `tests/e2e/looks-contrast.spec.ts` measures every word and every focus ring as drawn, in every look, on every page.
+- **Skip link:** `components/SkipLink.vue`, first in the layout, lands on `<main id="main" tabindex="-1">`
+  (`MAIN_ID`), which takes focus without a ring. Once the page runs it jumps by script and leaves the address alone,
+  because the confirm page keeps its token in the fragment (`keepsFragmentToken`). Before then it's a plain `#main`
+  link, except on that page, where it has no `href` until the page runs.
 - **Color never carries meaning alone** (the chosen look is a filled pill with a pin, and
   the line above names it).
 - **Controls say what they are and what state they're in:** each toy's small print is named for its

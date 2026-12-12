@@ -92,6 +92,12 @@ mark {
   top: 12px;
 }
 
+/* Where the skip link lands: a region, not a control, so it takes focus without a ring (the next Tab goes on from
+   inside it). */
+main:focus {
+  outline: none;
+}
+
 @media (max-width: 650px) {
   .wrap {
     padding: 0 18px;

@@ -3,7 +3,7 @@
 // doesn't govern. (Shaped after Clock of Ages'.)
 import { expect, test, type Page } from '@playwright/test';
 import { LOOK_IDS } from '#shared/constants/looks';
-import { HOME_SECTION_IDS, PATHS } from '#shared/constants/site';
+import { HOME_SECTION_IDS, MAIN_ID, PATHS } from '#shared/constants/site';
 import { CONFIRM_TOKEN_TTL_HOURS, TURNSTILE } from '#shared/constants/updates';
 import { UPDATES_API_PATHS, UPDATES_STATUS } from '#shared/utils/updates-api';
 import { COPY } from '~/constants/copy';
@@ -111,6 +111,11 @@ test('the confirm page runs under the CSP, and sends its token only when its but
   const problems = await watch(page);
   await page.goto(`${PATHS.updatesConfirm}#token=v1.abc.def`);
   await expect(page.getByRole('button', { name: COPY.updatesConfirm.button })).toBeEnabled();
+  // The skip link jumps to <main> by script on this page, leaving the token in the address.
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.locator(`#${MAIN_ID}`)).toBeFocused();
+  expect(new URL(page.url()).hash).toBe('#token=v1.abc.def');
   // It read the token once hydrated (Nuxt restores the address's fragment only then), and sends it.
   const request = page.waitForRequest(UPDATES_API_PATHS.confirm);
   await page.getByRole('button', { name: COPY.updatesConfirm.button }).click();

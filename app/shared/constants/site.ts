@@ -34,6 +34,21 @@ export const PATHS = {
   updatesConfirm: '/updates/confirm',
 } as const;
 
+// Every page's <main> (with tabindex="-1"), where the skip link (components/SkipLink.vue) lands.
+export const MAIN_ID = 'main';
+
+/**
+ * Whether a page keeps a token in its address's fragment: the confirm page's, from the confirmation email's link. The
+ * skip link's plain "#main" would replace it before the page's script has read it, so there the link waits for the
+ * page to run.
+ * @param path - The page's path.
+ * @returns Whether its fragment may carry a token.
+ */
+export function keepsFragmentToken(path: string): boolean {
+  const bare = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  return bare === PATHS.updatesConfirm;
+}
+
 // The picture a shared link shows (og:image), the same for every page: a card with the wordmark, the home page's
 // heading and the toys, made by scripts/make-preview-image.ts. Link previews (Bluesky's among them) keep a picture by
 // its address, so raise the version when the picture changes. A unit test checks the file is this size.
