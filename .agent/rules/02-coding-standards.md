@@ -136,11 +136,13 @@ Production builds send a strict content security policy, and it's enforced. So:
 
 ## Accessibility
 
-- **Focus:** every focusable element shows a ring (`:focus-visible` in `base.css`, in `--accent`).
-  Never remove an outline. The look chooser's radios are hidden, so their pills show the ring.
+- **Focus:** every focusable element shows a ring (`:focus-visible` in `base.css`, in `--focus-ring`,
+  which is the accent). Never remove an outline. The look chooser's radios are hidden, so their pills show the
+  ring. A look that sets controls on a dark ground sets `--focus-ring` lighter there (the toy box's tiles).
 - **Contrast (WCAG AA):** text 4.5:1 and the parts of controls 3:1, on every surface.
   `tests/unit/contrast.test.ts`
   reads the tokens and checks them; a new text color or surface joins that test.
+  `tests/e2e/looks-contrast.spec.ts` measures every word and every focus ring as drawn, in every look, on every page.
 - **Color never carries meaning alone** (the chosen look is a filled pill with a pin, and
   the line above names it).
 - **Controls say what they are and what state they're in:** each toy's small print is named for its

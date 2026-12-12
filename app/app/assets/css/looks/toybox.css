@@ -189,8 +189,10 @@
   padding: 12px 22px;
 }
 
-/* The Singing Orrery: its own night sky. */
+/* The Singing Orrery: its own night sky. The tiles on a dark ground ring their controls in their own light ink, where
+   the accent's teal would barely show. */
 [data-layout='toybox'] .toy--singing-orrery {
+  --focus-ring: var(--orrery-ink);
   background: var(--orrery-bg);
   box-shadow: 0 0 0 1px var(--line);
   color: var(--orrery-ink);
@@ -236,6 +238,7 @@
 
 /* The Long Drift: its own deep sea. */
 [data-layout='toybox'] .toy--the-long-drift {
+  --focus-ring: var(--drift-ink);
   background: var(--drift-bg);
   color: var(--drift-ink);
 }
@@ -265,6 +268,7 @@
 
 /* The next toy: a wide tile in the palette's own fill. */
 [data-layout='toybox'] .toy--next {
+  --focus-ring: var(--on-fill);
   align-items: center;
   background: var(--fill);
   color: var(--on-fill);

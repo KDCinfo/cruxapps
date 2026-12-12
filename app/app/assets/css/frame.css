@@ -160,7 +160,7 @@
 }
 
 .looks__input:focus-visible + .looks__pill {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 

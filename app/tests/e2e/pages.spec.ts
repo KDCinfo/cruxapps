@@ -120,6 +120,37 @@ test('/updates, with no email settings here, says updates aren\'t available yet,
   await expect(field).not.toHaveAttribute('aria-invalid');
 });
 
+test('/updates says what\'s wrong with the address under its field, ties it to the field, and moves focus there', async ({ page }) => {
+  let posted = 0;
+  page.on('request', (request) => {
+    if (request.url().endsWith(UPDATES_API_PATHS.subscribe)) {
+      posted += 1;
+    }
+  });
+  await page.goto(PATHS.updates);
+  const field = page.getByRole('textbox', { name: COPY.updatesForm.emailLabel });
+  const submit = page.getByRole('button', { name: COPY.updatesForm.submit });
+  await expect(submit).toBeEnabled();
+
+  // Nothing typed, sent from the keyboard.
+  await field.focus();
+  await page.keyboard.press('Enter');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(field).toHaveAccessibleDescription(COPY.updatesForm.emailMissing);
+  await expect(field).toBeFocused();
+  const error = page.getByText(COPY.updatesForm.emailMissing);
+  const [fieldBox, errorBox] = [await field.boundingBox(), await error.boundingBox()];
+  expect(errorBox!.y, 'the message sits under its field').toBeGreaterThanOrEqual(fieldBox!.y + fieldBox!.height);
+
+  // Then something that isn't an address: the message changes, and stays tied to the field.
+  await field.fill('ada');
+  await page.keyboard.press('Enter');
+  await expect(field).toHaveAccessibleDescription(COPY.updatesForm.emailInvalid);
+  await expect(field).toBeFocused();
+  // Neither was sent: the form checks the address itself.
+  expect(posted).toBe(0);
+});
+
 test('the confirm page confirms only when its button is pressed, then leads back to the collection', async ({ page }) => {
   let posted = 0;
   // This environment has no email settings, so the route's answer is stood in for.
@@ -166,6 +197,7 @@ test('an address that doesn\'t exist says so, and leads back to the collection',
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(COPY.notFound.heading);
   await waitForHydration(page);
-  await page.getByRole('button', { name: COPY.notFound.link }).click();
+  // A link, not a button: it goes somewhere (and works before the page has hydrated).
+  await page.getByRole('link', { name: COPY.notFound.link }).click();
   await expect(page).toHaveURL(PATHS.home);
 });

@@ -1,18 +1,16 @@
 // The accessibility basics, against the dev server: every page has one <h1>, its landmarks, and a name on every
 // control it offers; and on the home page the keyboard reaches every control in reading order, each showing a focus
-// ring.
+// ring. (Contrast in every look, as drawn: looks-contrast.spec.ts.)
 import { expect, test, type Page } from '@playwright/test';
 import { PATHS } from '#shared/constants/site';
 import { COPY } from '~/constants/copy';
 import { TOYS } from '~/constants/toys';
-import { waitForHydration } from './helpers';
-
-const PAGES = [PATHS.home, PATHS.updates, PATHS.updatesConfirm, PATHS.privacy, PATHS.terms];
+import { SITE_PAGES, waitForHydration } from './helpers';
 
 // The kinds of control the pages offer.
 const CONTROL_ROLES = ['button', 'link', 'textbox'] as const;
 
-for (const path of PAGES) {
+for (const path of SITE_PAGES) {
   test(`${path} has one <h1>, its landmarks, and a name on every control`, async ({ page }) => {
     await page.goto(path);
     await waitForHydration(page);
@@ -43,7 +41,8 @@ function focused(page: Page): Promise<{ name: string; ring: boolean }> {
     const text = radio ? radio.labels?.[0]?.textContent : (element.getAttribute('aria-label') ?? element.textContent);
     const name = (text ?? '').replace(/\s+/g, ' ').trim();
     const style = getComputedStyle(radio?.nextElementSibling ?? element);
-    return { name, ring: style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0 };
+    // Solid, the site's own ring: the browser's fallback ring is `auto`, thin and often faint (WCAG 1.4.11).
+    return { name, ring: style.outlineStyle === 'solid' && Number.parseFloat(style.outlineWidth) >= 2 };
   });
 }
 

@@ -1,7 +1,11 @@
-// What the dev-server specs share: a watch on the console, the wait for hydration, and a toy's card on the home page.
+// What the dev-server specs share: the site's pages, a watch on the console, the wait for hydration, and a toy's card
+// on the home page.
 import { expect, type Locator, type Page } from '@playwright/test';
-import { HOME_SECTION_IDS } from '#shared/constants/site';
+import { HOME_SECTION_IDS, PATHS } from '#shared/constants/site';
 import type { Toy } from '~/constants/toys';
+
+// Every page the site has, for the checks each one must pass.
+export const SITE_PAGES = [PATHS.home, PATHS.updates, PATHS.updatesConfirm, PATHS.privacy, PATHS.terms];
 
 /**
  * Starts collecting what a page reports as wrong: console errors and uncaught exceptions.

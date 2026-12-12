@@ -1,8 +1,8 @@
 /* Design tokens: the Lilac palette (chosen 2026-11-28), shared by every look, and the fonts each look uses. Colors
-   are six-digit hex, which tests/unit/contrast.test.ts reads and checks for WCAG AA; a new text color or surface joins
-   that test. Only the layout rotates (the looks, in assets/css/looks/); the palette is the same every day. */
+   are six-digit hex (or name another color token, as the focus ring does), which tests/unit/contrast.test.ts reads and
+   checks for WCAG AA; a new text color or surface joins that test. Only the layout rotates (the looks, in assets/css/looks/); the palette is the same every day. */
 :root {
-  /* Links, emphasis, the scribbles and the focus ring: a deep teal. */
+  /* Links, emphasis and the scribbles: a deep teal. */
   --accent: #1f6f62;
   /* The notebook's dot grid. */
   --dot: #d6d0ea;
@@ -11,6 +11,9 @@
   /* Buttons and the chosen look: deep violet, with white words. */
   --fill: #3b2f73;
   --fill-hover: #2b2257;
+  /* The focus ring, in the accent: 3:1 or more on the page and a card. A look that sets controls on a dark tile sets
+     it lighter there (the toy box's tiles), so it stands out wherever it's drawn. */
+  --focus-ring: var(--accent);
   --ink: #251f3f;
   --line: #d3cde6;
   /* Tape on the notebook's photos (never behind words). */

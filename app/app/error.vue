@@ -27,13 +27,12 @@ usePageMeta({
         {{ isNotFound ? COPY.notFound.body : COPY.notFound.errorBody }}
       </p>
       <p class="page__actions">
-        <button
+        <!-- A plain link, not a button: it goes somewhere, and it works before (or without) the app. Loading the home
+             page afresh also leaves the error behind, which a route change inside the app would have to clear. -->
+        <a
           class="text-link"
-          type="button"
-          @click="clearError({ redirect: PATHS.home })"
-        >
-          {{ COPY.notFound.link }}
-        </button>
+          :href="PATHS.home"
+        >{{ COPY.notFound.link }}</a>
       </p>
     </PageFrame>
   </NuxtLayout>
