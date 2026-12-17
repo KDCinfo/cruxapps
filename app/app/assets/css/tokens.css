@@ -41,6 +41,13 @@
   --drift-ink: #e8f4f1;
   --drift-muted: #b0cdca;
   --drift-tag: #9ed9c8;
+  /* A Fair Guess: its ruled green paper and poster ink, a frame in the crowd's bead green, and its one red bead for a
+     label. --guess-art is its picture's own paper, for the room a look leaves around the picture. */
+  --guess-art: #eef4e6;
+  --guess-bg: #dbe7d3;
+  --guess-frame: #3f6f54;
+  --guess-ink: #16251c;
+  --guess-tag: #a01b16;
   --orrery-bg: #0b0f18;
   --orrery-ink: #f3e3c3;
   --orrery-muted: #a9b0c0;

@@ -54,18 +54,20 @@
   padding: 20px 0 0;
 }
 
+/* The shares are whole numbers, so a case left alone on a shelf fills it: shares adding up to less than 1 would leave
+   the rest of the shelf bare. */
 [data-layout='cabinet'] .toy {
   display: flex;
-  flex: 1 1 280px;
+  flex: 10 1 280px;
   flex-direction: column;
 }
 
 [data-layout='cabinet'] .toy--wide {
-  flex: 1.6 1 440px;
+  flex: 16 1 440px;
 }
 
 [data-layout='cabinet'] .toy--next {
-  flex: 0.7 1 220px;
+  flex: 7 1 220px;
 }
 
 [data-layout='cabinet'] .toy__art {

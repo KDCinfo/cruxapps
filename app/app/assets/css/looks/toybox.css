@@ -260,9 +260,31 @@
   color: var(--drift-bg);
 }
 
+/* A Fair Guess: its own green paper, with a red bead for a label. */
+[data-layout='toybox'] .toy--a-fair-guess {
+  background: var(--guess-bg);
+  color: var(--guess-ink);
+}
+
+[data-layout='toybox'] .toy--a-fair-guess .toy__tag {
+  background: var(--guess-tag);
+  color: var(--on-fill);
+}
+
+[data-layout='toybox'] .toy--a-fair-guess .toy__category {
+  color: var(--guess-ink);
+}
+
+[data-layout='toybox'] .toy--a-fair-guess .toy__play {
+  background: var(--guess-ink);
+  border-color: var(--guess-ink);
+  color: var(--guess-bg);
+}
+
 [data-layout='toybox'] .toy--singing-orrery .toy__play:hover,
 [data-layout='toybox'] .toy--clock-of-ages .toy__play:hover,
-[data-layout='toybox'] .toy--the-long-drift .toy__play:hover {
+[data-layout='toybox'] .toy--the-long-drift .toy__play:hover,
+[data-layout='toybox'] .toy--a-fair-guess .toy__play:hover {
   filter: brightness(1.12);
 }
 

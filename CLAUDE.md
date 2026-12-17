@@ -4,11 +4,11 @@
   links to each one's own terms, privacy page and updates, and takes sign-ups for one email:
   when a new toy joins the collection.
 
-- **Where it stands (2026-12-07):** a Nuxt 4 app on Cloudflare Workers in `app/`, rebuilt from the
+- **Where it stands (2026-12-17):** a Nuxt 4 app on Cloudflare Workers in `app/`, rebuilt from the
   original single static `index.html` (in the archived private repo's history), then redesigned: a
   Lilac palette and seven looks, one for each day of the week, which a visitor can pin ("Looks" in
-  `.agent/rules/01-app-architecture.md`). Three toys are live: The Singing Orrery, Clock of Ages and
-  The Long Drift. A fourth is on the way.
+  `.agent/rules/01-app-architecture.md`). Four toys are live: The Singing Orrery, Clock of Ages,
+  The Long Drift and A Fair Guess.
 - **The deploy checklist is `app/DEPLOY.md`:** what Keith sets up in Cloudflare and Resend, in order.
 - **This repo is public** (`KDCinfo/cruxapps`), and everything committed to it stays public. Read
   "This repo is public" in `.agent/rules/00-global-rules.md` before committing anything. Private

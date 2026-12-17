@@ -1,6 +1,6 @@
 # Cruxially
 
-<a href="https://cruxially.com"><img src="app/public/og/site.png" width="600" alt="The Cruxially collection: toys for people who like to know how things work. The Singing Orrery, Clock of Ages and The Long Drift, taped up like photos."></a>
+<a href="https://cruxially.com"><img src="app/public/og/site.png" width="600" alt="The Cruxially collection: toys for people who like to know how things work. The Singing Orrery, Clock of Ages, The Long Drift and A Fair Guess, taped up like photos."></a>
 
 The source of [cruxially.com](https://cruxially.com), the home of the Cruxially collection: free
   educational web toys and puzzles for people who like to know how things work.
@@ -11,7 +11,7 @@ The site lists the toys, links to each one's own terms, privacy page and updates
 - [The Singing Orrery](https://singingorrery.com): hear the planets sing.
 - [Clock of Ages](https://clockofages.com): travel through the history of timekeeping.
 - [The Long Drift](https://thelongdrift.com): set a bottle adrift on real ocean currents.
-- TBA
+- [A Fair Guess](https://afairguess.com): guess tomorrow's number.
 
 ## A note from the site owner
 

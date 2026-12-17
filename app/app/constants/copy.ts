@@ -24,7 +24,7 @@ export const COPY = {
   // Each page's title (in full) and the description search results and link previews show.
   pages: {
     homeTitle: `The ${SITE_NAME} collection: educational web toys and puzzles`,
-    homeDescription: `The ${SITE_NAME} collection: free educational web toys and puzzles for people who like to know how things work. Hear the planets sing with The Singing Orrery, travel through the history of timekeeping with Clock of Ages, and set a bottle adrift on real ocean currents with The Long Drift.`,
+    homeDescription: `The ${SITE_NAME} collection: free educational web toys and puzzles for people who like to know how things work. Hear the planets sing with The Singing Orrery, travel through the history of timekeeping with Clock of Ages, set a bottle adrift on real ocean currents with The Long Drift, and guess tomorrow’s number with A Fair Guess.`,
     updatesTitle: `Updates · ${SITE_NAME}`,
     updatesDescription: `Get an email when a new toy joins the ${SITE_NAME} collection, or find each toy’s own updates.`,
     privacyTitle: `Privacy · ${SITE_NAME}`,
@@ -35,7 +35,7 @@ export const COPY = {
     confirmTitle: `Confirm your email · ${SITE_NAME}`,
     confirmDescription: `Confirm your email to hear when a new toy joins the ${SITE_NAME} collection.`,
     // The picture a shared link shows (public/og/site.png), for anyone who can't see it.
-    previewImageAlt: `The ${SITE_NAME} collection: toys for people who like to know how things work. Taped photos of The Singing Orrery, Clock of Ages, and The Long Drift.`,
+    previewImageAlt: `The ${SITE_NAME} collection: toys for people who like to know how things work. Taped photos of The Singing Orrery, Clock of Ages, The Long Drift, and A Fair Guess.`,
     // Above the privacy page's first line, before the date it takes effect.
     effective: 'Effective',
   },
@@ -44,19 +44,20 @@ export const COPY = {
     // The heading, then its emphasized end (in the accent color).
     headingLead: 'Toys for people who',
     headingEmphasis: 'like to know how things work.',
-    intro: `The ${SITE_NAME} collection: free educational web toys and puzzles. Play with the planets, ride back through the history of time, or set a bottle adrift, in your browser, for a minute or an hour.`,
+    intro: `The ${SITE_NAME} collection: free educational web toys and puzzles. Play with the planets, ride back through the history of time, set a bottle adrift, or guess tomorrow’s number, in your browser, for a minute or an hour.`,
     // Where a newcomer might start. Names toys, so revisit it when one joins.
     tipLabel: 'Where to start',
     tip: [
       'New here? Start with the Orrery and put in your birthday.',
       'Then go see how time was told in 1400.',
       'Before you go, throw a bottle, and check back in a month.',
+      'Back sooner? There’s a new number to guess every day.',
     ],
     // For screen readers; the cards speak for themselves on screen.
     collectionHeading: `The ${SITE_NAME} collection`,
     // The card for the next toy, then a link to the sign-up form on /updates.
-    nextTag: 'In the workshop',
-    nextHeading: 'The next toy in the collection is being built.',
+    nextTag: 'On the drawing board',
+    nextHeading: 'The next toy in the collection is still an idea.',
     nextBody: 'Get one email the day a new toy joins the collection. That’s the only email you’ll get.',
     nextSignup: 'Tell me when it’s out',
     whyHeading: 'Why toys?',

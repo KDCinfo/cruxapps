@@ -85,6 +85,10 @@
   background: var(--drift-bg);
 }
 
+[data-layout='cards'] .toy--a-fair-guess {
+  background: var(--guess-frame);
+}
+
 /* The words' box steps aside so its parts can sit around the picture, in card order. */
 [data-layout='cards'] .toy__words {
   display: contents;
@@ -147,6 +151,10 @@
 
 [data-layout='cards'] .toy--the-long-drift .toy__art {
   background: var(--drift-art);
+}
+
+[data-layout='cards'] .toy--a-fair-guess .toy__art {
+  background: var(--guess-art);
 }
 
 [data-layout='cards'] .toy__art img {

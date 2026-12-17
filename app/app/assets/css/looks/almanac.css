@@ -78,9 +78,14 @@
   content: ' ';
 }
 
-/* The stories, in columns with rules between them. */
+/* The stories, in columns with rules between them. Every story has a rule on its left, and which one starts a row
+   depends on the screen, so the columns hang out past the page's edge by a story's own padding and the first rule of
+   each row is clipped away there (10px short of the words, which leaves their focus rings room). */
 [data-layout='almanac'] .toys {
+  clip-path: inset(0 18px);
+  margin: 0 -28px;
   padding: 34px 0 0;
+  row-gap: 44px;
 }
 
 [data-layout='almanac'] .toy {
@@ -88,12 +93,35 @@
   padding: 0 28px;
 }
 
-[data-layout='almanac'] .toy:first-child {
-  padding-left: 0;
+/* A story with a wide row to itself (the one left over) sets its picture beside its words, rather than one picture
+   across the page. The story is a container, so this goes by its own width. */
+[data-layout='almanac'] .toy:not(.toy--next) {
+  align-content: flex-start;
+  align-items: flex-start;
+  border-left: 1px solid var(--line);
+  column-gap: 34px;
+  container: toy / inline-size;
+  display: flex;
+  flex-wrap: wrap;
 }
 
-[data-layout='almanac'] .toy + .toy:not(.toy--next) {
-  border-left: 1px solid var(--line);
+[data-layout='almanac'] .toy:not(.toy--next) > .toy__art,
+[data-layout='almanac'] .toy:not(.toy--next) > .toy__words {
+  flex: 1 1 100%;
+}
+
+@container toy (min-width: 760px) {
+  [data-layout='almanac'] .toy:not(.toy--next) > .toy__art {
+    flex: 0 1 50%;
+  }
+
+  [data-layout='almanac'] .toy:not(.toy--next) > .toy__words {
+    flex: 1 1 0;
+  }
+
+  [data-layout='almanac'] .toy:not(.toy--next) .toy__tag {
+    margin-top: 0;
+  }
 }
 
 [data-layout='almanac'] .toy__art {
@@ -206,10 +234,10 @@
   align-items: center;
   border: 4px double var(--ink);
   display: flex;
-  flex-basis: 100%;
+  flex-basis: calc(100% - 56px);
   flex-wrap: wrap;
   gap: 18px 30px;
-  margin-top: 44px;
+  margin: 0 28px;
   padding: 24px 28px;
 }
 
@@ -302,20 +330,30 @@
   border-top: 4px double var(--ink);
 }
 
+/* One column: the rules run between the stories instead, and nothing hangs past the edge. */
 @media (max-width: 760px) {
+  [data-layout='almanac'] .toys {
+    clip-path: none;
+    margin: 0;
+    row-gap: 30px;
+  }
+
   [data-layout='almanac'] .toy {
     flex-basis: 100%;
     padding: 0;
   }
 
-  [data-layout='almanac'] .toy + .toy:not(.toy--next) {
+  [data-layout='almanac'] .toy:not(.toy--next) {
     border-left: 0;
+  }
+
+  [data-layout='almanac'] .toy + .toy:not(.toy--next) {
     border-top: 1px solid var(--line);
-    margin-top: 30px;
     padding-top: 26px;
   }
 
   [data-layout='almanac'] .toy--next {
+    margin: 14px 0 0;
     padding: 20px 18px;
   }
 

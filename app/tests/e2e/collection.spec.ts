@@ -124,23 +124,24 @@ test.describe('the look chooser', () => {
 });
 
 // The looks whose cards set the picture beside the words when a card has a wide row to itself (a container query on
-// the card): the notebook and the toy box. Elsewhere the looks lay every card out the same way at every width.
-const SIDE_BY_SIDE_LOOKS = ['notebook', 'toybox'] as const;
+// the card): the notebook, the toy box and the almanac. Elsewhere the looks lay every card out the same way at every width.
+const SIDE_BY_SIDE_LOOKS = ['notebook', 'toybox', 'almanac'] as const;
 
 // Where each toy's picture sits against its words, and the top of its card (to tell which cards share a row). Layout
 // boxes, not drawn ones: a look's tilt (the notebook's photos) would make a picture's drawn box overlap its words.
+// Each is rounded to a whole pixel, so a picture that ends right where its words begin can read as 1px past them.
 function cardLayouts(page: Page): Promise<{ beside: boolean; id: string; stacked: boolean; top: number }[]> {
-  return page.evaluate((ids) => ids.map((id) => {
+  return page.evaluate(({ ids, rounding }) => ids.map((id) => {
     const card = document.getElementById(id)!;
     const art = card.querySelector<HTMLElement>('.toy__art')!;
     const words = card.querySelector<HTMLElement>('.toy__words')!;
     return {
-      beside: art.offsetLeft + art.offsetWidth <= words.offsetLeft,
+      beside: art.offsetLeft + art.offsetWidth <= words.offsetLeft + rounding,
       id,
-      stacked: art.offsetTop + art.offsetHeight <= words.offsetTop,
+      stacked: art.offsetTop + art.offsetHeight <= words.offsetTop + rounding,
       top: card.offsetTop,
     };
-  }), TOYS.map((toy) => toy.id));
+  }), { ids: TOYS.map((toy) => toy.id), rounding: 1 });
 }
 
 test.describe('a card with a wide row to itself', () => {
@@ -148,19 +149,15 @@ test.describe('a card with a wide row to itself', () => {
     test(`${look}: sets its picture beside its words; a card sharing its row, or on a phone, stacks them`, async ({ page }) => {
       await page.addInitScript(({ id, key }) => localStorage.setItem(key, id), { id: look, key: LOOK_STORAGE_KEY });
 
-      // Wide: two cards to a row, so a toy left over has a row to itself, and only it sits side by side.
-      await page.setViewportSize({ height: 900, width: 1280 });
+      // How many cards share a row depends on the look, the screen and the number of toys, so go by what's drawn.
       await page.goto(PATHS.home);
-      const wide = await cardLayouts(page);
-      for (const card of wide) {
-        const alone = wide.filter((other) => other.top === card.top).length === 1;
-        expect(alone ? card.beside : card.stacked, `${look} at 1280: ${card.id}`).toBe(true);
-      }
-
-      // Mid-sized: one card to a row, and every card wide enough to sit side by side.
-      await page.setViewportSize({ height: 900, width: 900 });
-      for (const card of await cardLayouts(page)) {
-        expect(card.beside, `${look} at 900: ${card.id}`).toBe(true);
+      for (const width of [1280, 900]) {
+        await page.setViewportSize({ height: 900, width });
+        const cards = await cardLayouts(page);
+        for (const card of cards) {
+          const alone = cards.filter((other) => other.top === card.top).length === 1;
+          expect(alone ? card.beside : card.stacked, `${look} at ${width}: ${card.id}`).toBe(true);
+        }
       }
 
       // A phone: every card stacked.

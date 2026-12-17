@@ -52,7 +52,7 @@ export function keepsFragmentToken(path: string): boolean {
 // The picture a shared link shows (og:image), the same for every page: a card with the wordmark, the home page's
 // heading and the toys, made by scripts/make-preview-image.ts. Link previews (Bluesky's among them) keep a picture by
 // its address, so raise the version when the picture changes. A unit test checks the file is this size.
-export const PREVIEW_IMAGE = { height: 630, path: '/og/site.png?v=2', width: 1200 } as const;
+export const PREVIEW_IMAGE = { height: 630, path: '/og/site.png?v=3', width: 1200 } as const;
 
 // The home page's sections, for the header's links.
 export const HOME_SECTION_IDS = {

@@ -107,6 +107,23 @@ export const TOYS: readonly Toy[] = [
     note: 'One bottle a day, the drift lab, and landing emails are all free. Tips are optional and bring no perks.',
     notes: { caption: 'one bottle’s long way round', scribble: 'the sea moves every hour!' },
   },
+  {
+    id: 'a-fair-guess',
+    number: '04',
+    title: 'A Fair Guess',
+    category: 'Statistics · Real data · Daily question',
+    tag: 'Guess tomorrow',
+    subtitle: 'The answer doesn’t exist yet.\nGuess it anyway.',
+    status: 'live',
+    url: 'https://afairguess.com',
+    cta: 'Play A Fair Guess',
+    image: { src: '/images/toys/a-fair-guess.jpg', height: 630, width: 1200 },
+    alt: 'A Fair Guess, in heavy old poster type on ruled green paper: a prize ox, and beside it a crowd’s guesses piled up as green beads, one red bead among them, and a plumb line where the truth fell.',
+    description: 'Each day brings one question about the real world: how many earthquakes, how much Arctic sea ice, how hot Death Valley gets. Guess the number and say how sure you are, then come back to see how close you were, and how close everyone was together.',
+    detail: 'Real numbers. Honest guesses.',
+    note: 'The daily question, the past ones, and class crowds are all free. Tips are optional and bring no perks.',
+    notes: { caption: 'everyone’s guesses, and the truth', scribble: 'try to beat the Almanac!' },
+  },
 ];
 
 // The toys with a site of their own, for the pages that link to each one's terms, privacy page and updates.
